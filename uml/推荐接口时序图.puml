@@ -1,0 +1,106 @@
+@startuml 推荐接口时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceMessageAlign center
+skinparam noteBackgroundColor #f5f5f5
+skinparam noteBorderColor #666666
+
+actor 用户
+participant 前端
+participant RecommendationController
+participant RecommendationService
+database 数据库
+participant SemanticAnalysis
+participant AIService
+
+== 获取人气推荐 ==
+
+用户 -> 前端: 浏览推荐页面
+activate 前端
+前端 -> RecommendationController: GET /api/recommendations/popular?limit=10
+activate RecommendationController
+RecommendationController -> RecommendationService: recommendByPopularity(limit)
+activate RecommendationService
+RecommendationService -> 数据库: 按点击量/推荐量查询小说
+activate 数据库
+数据库 --> RecommendationService: 返回小说列表
+deactivate 数据库
+RecommendationService --> RecommendationController: 返回推荐列表
+deactivate RecommendationService
+RecommendationController --> 前端: 200 OK [Novel...]
+deactivate RecommendationController
+前端 --> 用户: 展示人气推荐
+deactivate 前端
+
+== 获取混合推荐 ==
+
+用户 -> 前端: 点击个性化推荐
+activate 前端
+前端 -> RecommendationController: GET /api/recommendations/user/{userId}/hybrid?limit=10
+activate RecommendationController
+RecommendationController -> RecommendationService: recommendByHybrid(userId, limit)
+activate RecommendationService
+
+par 候选集生成
+    RecommendationService -> RecommendationService: 获取协同过滤推荐
+    RecommendationService -> RecommendationService: 获取标签匹配推荐
+    RecommendationService -> RecommendationService: 获取喜欢作者的小说
+    RecommendationService -> RecommendationService: 获取高人气小说
+    RecommendationService -> RecommendationService: 合并候选集
+    RecommendationService -> RecommendationService: 过滤已阅读小说
+    RecommendationService -> RecommendationService: 计算候选集分数\n热度20% + 随机80%
+    RecommendationService -> RecommendationService: 选取前50本
+end
+
+RecommendationService -> SemanticAnalysis: 语义相似度计算
+activate SemanticAnalysis
+SemanticAnalysis -> AIService: 调用通义千问大模型
+activate AIService
+AIService --> SemanticAnalysis: 返回相似度分数和推荐理由
+deactivate AIService
+SemanticAnalysis --> RecommendationService: 返回排序结果
+deactivate SemanticAnalysis
+
+RecommendationService --> RecommendationController: 返回推荐列表
+deactivate RecommendationService
+RecommendationController --> 前端: 200 OK [Novel...]
+deactivate RecommendationController
+前端 --> 用户: 展示个性化推荐
+deactivate 前端
+
+== 获取语义分析推荐 ==
+
+用户 -> 前端: 点击智能推荐
+activate 前端
+前端 -> RecommendationController: GET /api/recommendations/user/{userId}/semantic?limit=10
+activate RecommendationController
+RecommendationController -> RecommendationService: recommendBySemanticWithReasons(userId, limit)
+activate RecommendationService
+
+RecommendationService -> RecommendationService: 构建用户偏好画像\n获取高评分小说 + 收藏小说
+RecommendationService -> RecommendationService: 整合小说信息\n标题、作者、标签、简介、详细介绍
+RecommendationService -> SemanticAnalysis: 计算候选小说语义相似度
+activate SemanticAnalysis
+SemanticAnalysis -> AIService: 调用qwen-turbo-1101
+activate AIService
+note right of AIService
+  参数：
+  temperature=0.7
+  top_p=0.8
+  max_tokens=500
+  API间隔：1000ms
+end note
+AIService --> SemanticAnalysis: 返回{分数, 理由}
+deactivate AIService
+SemanticAnalysis --> RecommendationService: 返回结果
+deactivate SemanticAnalysis
+
+RecommendationService -> RecommendationService: 按语义相似度排序
+RecommendationService --> RecommendationController: 返回{novels, reasons}
+deactivate RecommendationService
+RecommendationController --> 前端: 200 OK {novels, reasons}
+deactivate RecommendationController
+前端 --> 用户: 展示智能推荐及理由
+deactivate 前端
+
+@enduml

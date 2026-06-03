@@ -1,0 +1,109 @@
+<!-- recommend.wxml -->
+<view class="container">
+  <!-- 推荐类型切换 -->
+  <view class="recommend-tabs">
+    <scroll-view scroll-x="true" enable-flex="true" class="tabs-scroll">
+      <view class="tab-item {{currentTab === item.id ? 'active' : ''}}" 
+            wx:for="{{recommendTabs}}" 
+            wx:key="id"
+            bindtap="switchTab" 
+            data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 语义分析开关（仅在猜你喜欢时显示） -->
+  <view wx:if="{{currentTab === 2}}" class="semantic-switch-container">
+    <text class="switch-label">开启语义分析（更精准但更慢）</text>
+    <switch checked="{{enableSemantic}}" bindchange="toggleSemantic" color="#07c160"></switch>
+  </view>
+  
+  <!-- 重新加载语义分析缓存按钮（仅在开启语义分析时显示） -->
+  <view wx:if="{{currentTab === 2 && enableSemantic}}" class="reload-cache-container">
+    <button class="reload-cache-btn" bindtap="reloadSemanticCache" loading="{{reloadingCache}}">
+      {{reloadingCache ? '重新分析中...' : '🔄 重新分析'}}
+    </button>
+  </view>
+
+  <!-- 推荐内容 -->
+  <view class="recommend-content">
+    <!-- 加载中状态 -->
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{novels.length === 0}}" class="empty-state">
+      <view class="empty-placeholder">📚</view>
+      <text>暂无推荐内容</text>
+    </view>
+
+    <!-- 语义分析推荐列表（纵向卡片，突出推荐理由） -->
+    <view wx:elif="{{currentTab === 2 && enableSemantic}}" class="semantic-novel-list">
+      <view class="semantic-novel-card" 
+            wx:for="{{novels}}" 
+            wx:key="id"
+            bindtap="goToNovelDetail" 
+            data-id="{{item.id}}">
+        <view class="semantic-novel-header">
+          <view class="semantic-novel-cover">
+            <image src="{{item.coverImage || '/images/default-cover.jpg'}}" mode="aspectFill"></image>
+          </view>
+          <view class="semantic-novel-basic">
+            <text class="semantic-novel-title">{{item.title}}</text>
+            <text class="semantic-novel-author">{{item.author}}</text>
+            <view class="semantic-novel-meta">
+              <view class="semantic-rating">
+                <text class="semantic-star">★</text>
+                <text>{{item.rating}}</text>
+              </view>
+              <text class="semantic-type">{{item.type}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="semantic-reason-card" wx:if="{{recommendReasons[item.id]}}">
+          <view class="semantic-reason-header">
+            <text class="semantic-reason-icon">💡</text>
+            <text class="semantic-reason-title">AI推荐理由</text>
+          </view>
+          <text class="semantic-reason-text">{{recommendReasons[item.id]}}</text>
+        </view>
+      </view>
+      
+      <!-- 显示更多按钮（语义分析） -->
+      <view wx:if="{{hasMore}}" class="load-more-container">
+        <button class="load-more-btn" bindtap="loadMoreNovels">显示更多</button>
+      </view>
+    </view>
+
+    <!-- 普通推荐列表（网格布局） -->
+    <view wx:else class="novel-grid">
+      <view class="novel-item" 
+            wx:for="{{novels}}" 
+            wx:key="id"
+            bindtap="goToNovelDetail" 
+            data-id="{{item.id}}">
+        <view class="novel-cover">
+          <image src="{{item.coverImage || '/images/default-cover.jpg'}}" mode="aspectFill"></image>
+        </view>
+        <view class="novel-info">
+          <text class="novel-title" number-of-lines="2">{{item.title}}</text>
+          <text class="novel-author">{{item.author}}</text>
+          <view class="novel-meta">
+            <view class="rating">
+              <text class="star-icon">★</text>
+              <text>{{item.rating}}</text>
+            </view>
+            <text class="novel-type">{{item.type}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 换一批按钮（语义分析除外） -->
+    <view wx:if="{{!loading && novels.length > 0 && !(currentTab === 2 && enableSemantic)}}" class="load-more-container">
+      <button class="load-more-btn" bindtap="loadMoreNovels">{{hasMore ? '显示更多' : '换一批'}}</button>
+    </view>
+  </view>
+</view>

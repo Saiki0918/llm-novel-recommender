@@ -1,0 +1,77 @@
+<!-- admin-user.wxml -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索用户名/昵称" value="{{searchKeyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="searchUsers" />
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view class="user-item" wx:for="{{users}}" wx:key="id">
+      <view class="user-info" bindtap="editUser" data-id="{{item.id}}">
+        <view class="user-avatar">
+          <text>{{item.avatarLetter || 'U'}}</text>
+        </view>
+        <view class="user-detail">
+          <text class="user-name">{{item.nickname || item.username}}</text>
+          <text class="user-username">@{{item.username}}</text>
+          <view class="user-tags">
+            <text class="tag admin-tag" wx:if="{{item.isAdmin}}">管理员</text>
+            <text class="tag normal-tag">普通用户</text>
+          </view>
+        </view>
+      </view>
+      <view class="user-actions">
+        <view class="action-btn edit-btn" bindtap="editUser" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete-btn" bindtap="deleteUser" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+    <text>加载更多</text>
+  </view>
+
+  <!-- 空提示 -->
+  <view class="empty-tip" wx:if="{{users.length === 0 && !loading}}">
+    <text>暂无用户数据</text>
+  </view>
+
+  <!-- 编辑用户弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-header">
+        <text class="modal-title">编辑用户</text>
+        <text class="close-btn" bindtap="hideModal">×</text>
+      </view>
+      <scroll-view class="modal-body" scroll-y="true">
+        <view class="form-item">
+          <text class="label">用户名</text>
+          <input class="input disabled" placeholder="用户名" value="{{formData.username}}" disabled />
+        </view>
+        <view class="form-item">
+          <text class="label">昵称</text>
+          <input class="input" placeholder="请输入昵称" value="{{formData.nickname}}" bindinput="onInputChange" data-field="nickname" />
+        </view>
+        <view class="form-item">
+          <text class="label">邮箱</text>
+          <input class="input" placeholder="请输入邮箱" value="{{formData.email}}" bindinput="onInputChange" data-field="email" />
+        </view>
+        <view class="form-item">
+          <text class="label">管理员权限</text>
+          <view class="switch-wrapper">
+            <switch checked="{{formData.isAdmin}}" bindchange="onAdminSwitchChange" color="#07c160" />
+            <text class="switch-label">{{formData.isAdmin ? '已开启' : '已关闭'}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel-btn" bindtap="hideModal">取消</view>
+        <view class="modal-btn confirm-btn" bindtap="saveUser">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,31 @@
+<!-- admin.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">管理员后台</text>
+    <text class="subtitle">欢迎使用管理系统</text>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToNovelManage">
+      <view class="menu-icon-wrapper novel-icon">
+        <text class="menu-icon">📚</text>
+      </view>
+      <view class="menu-content">
+        <text class="menu-text">小说管理</text>
+        <text class="menu-desc">添加、编辑、删除小说</text>
+      </view>
+      <text class="arrow-icon">➡️</text>
+    </view>
+
+    <view class="menu-item" bindtap="goToUserManage">
+      <view class="menu-icon-wrapper user-icon">
+        <text class="menu-icon">👥</text>
+      </view>
+      <view class="menu-content">
+        <text class="menu-text">用户管理</text>
+        <text class="menu-desc">查看、编辑用户信息</text>
+      </view>
+      <text class="arrow-icon">➡️</text>
+    </view>
+  </view>
+</view>

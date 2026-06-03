@@ -1,0 +1,127 @@
+@startuml 推荐算法对比分析图
+
+skinparam backgroundColor #FEFEFE
+skinparam activity {
+    BackgroundColor #dae8fc
+    BorderColor #6c8ebf
+    ArrowColor #6c8ebf
+}
+skinparam note {
+    BackgroundColor #f5f5f5
+    BorderColor #666666
+}
+
+start
+
+partition "4.4.1 不同推荐策略对比" {
+    fork
+      :人气推荐;
+      note right
+        优点：
+        - 实现简单
+        - 响应快
+        - 稳定性高
+        
+        缺点：
+        - 缺乏个性化
+        - 所有用户推荐结果相同
+        
+        适用场景：
+        - 新用户冷启动
+      end note
+    fork again
+      :标签推荐;
+      note right
+        优点：
+        - 实现简单
+        - 可解释性强
+        
+        缺点：
+        - 依赖用户手动设置偏好
+        - 标签粒度难以把握
+        
+        适用场景：
+        - 用户有明确阅读偏好
+      end note
+    fork again
+      :协同过滤推荐;
+      note right
+        优点：
+        - 发现用户潜在兴趣
+        - 推荐结果有一定个性化
+        
+        缺点：
+        - 数据稀疏性问题
+        - 用户行为数据少时效果差
+        
+        适用场景：
+        - 有一定行为数据积累的用户
+      end note
+    fork again
+      :混合推荐;
+      note right
+        优点：
+        - 候选集来源多样
+        - 大模型语义分析精准排序
+        - 推荐精准度高
+        - 可解释性强
+        
+        缺点：
+        - 实现复杂
+        - 大模型API调用成本高
+        
+        适用场景：
+        - 对推荐质量要求高
+      end note
+    end fork
+}
+
+partition "4.4.2 推荐效果分析" {
+    fork
+      :人气推荐效果;
+      note right
+        - 快速展示热门作品
+        - 满足基本需求
+        - 缺乏个性化
+        - 长期用户满意度下降
+      end note
+    fork again
+      :标签推荐效果;
+      note right
+        - 偏好标签准确时效果不错
+        - 标签难以全面反映阅读偏好
+        - 推荐结果多样性有限
+      end note
+    fork again
+      :协同过滤推荐效果;
+      note right
+        - 数据充足时效果良好
+        - 发现潜在兴趣
+        - 数据稀疏时效果下降
+      end note
+    fork again
+      :混合推荐效果;
+      note right
+        - 结合多种策略优势
+        - 候选集来源多样
+        - 个性化+热门推荐
+        - 大模型语义精准排序
+        - 推荐质量高、用户体验好
+        - 随机因素保证冷启动
+        - 冷门小说也有机会
+      end note
+    end fork
+}
+
+:混合推荐策略最佳实践;
+note right
+  平衡：
+  - 推荐质量、响应速度、成本
+  - 准确度、多样性、新颖度
+  
+  提供高质量推荐服务
+end note
+
+stop
+
+@enduml

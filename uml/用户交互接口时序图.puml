@@ -1,0 +1,131 @@
+@startuml 用户交互接口时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceMessageAlign center
+skinparam noteBackgroundColor #f5f5f5
+skinparam noteBorderColor #666666
+
+actor 用户
+participant 前端
+participant UserFavoriteController
+participant UserFavoriteService
+participant UserRatingController
+participant UserRatingService
+database 数据库
+
+== 添加收藏 ==
+
+用户 -> 前端: 点击收藏按钮
+activate 前端
+前端 -> UserFavoriteController: POST /api/favorites\n{userId, novelId}
+activate UserFavoriteController
+UserFavoriteController -> UserFavoriteService: 保存收藏记录
+activate UserFavoriteService
+UserFavoriteService -> 数据库: INSERT user_favorite
+activate 数据库
+数据库 --> UserFavoriteService: 返回保存结果
+deactivate 数据库
+UserFavoriteService --> UserFavoriteController: 返回收藏对象
+deactivate UserFavoriteService
+UserFavoriteController --> 前端: 201 Created {favorite}
+deactivate UserFavoriteController
+前端 --> 用户: 收藏成功提示
+deactivate 前端
+
+== 取消收藏 ==
+
+用户 -> 前端: 点击取消收藏
+activate 前端
+前端 -> UserFavoriteController: DELETE /api/favorites/user/{userId}/novel/{novelId}
+activate UserFavoriteController
+UserFavoriteController -> UserFavoriteService: 删除收藏记录
+activate UserFavoriteService
+UserFavoriteService -> 数据库: DELETE FROM user_favorite
+activate 数据库
+数据库 --> UserFavoriteService: 删除成功
+deactivate 数据库
+UserFavoriteService --> UserFavoriteController: 操作成功
+deactivate UserFavoriteService
+UserFavoriteController --> 前端: 204 No Content
+deactivate UserFavoriteController
+前端 --> 用户: 已取消收藏
+deactivate 前端
+
+== 查看收藏列表 ==
+
+用户 -> 前端: 进入我的收藏
+activate 前端
+前端 -> UserFavoriteController: GET /api/favorites/user/{userId}
+activate UserFavoriteController
+UserFavoriteController -> UserFavoriteService: getFavoritesByUserId(userId)
+activate UserFavoriteService
+UserFavoriteService -> 数据库: 查询用户收藏
+activate 数据库
+数据库 --> UserFavoriteService: 返回收藏列表
+deactivate 数据库
+UserFavoriteService --> UserFavoriteController: 返回收藏列表
+deactivate UserFavoriteService
+UserFavoriteController --> 前端: 200 OK [Favorite...]
+deactivate UserFavoriteController
+前端 --> 用户: 展示收藏列表
+deactivate 前端
+
+== 检查是否已收藏 ==
+
+用户 -> 前端: 查看小说详情
+activate 前端
+前端 -> UserFavoriteController: GET /api/favorites/exists/user/{userId}/novel/{novelId}
+activate UserFavoriteController
+UserFavoriteController -> UserFavoriteService: 检查是否存在
+activate UserFavoriteService
+UserFavoriteService -> 数据库: 查询是否存在
+activate 数据库
+数据库 --> UserFavoriteService: 返回布尔值
+deactivate 数据库
+UserFavoriteService --> UserFavoriteController: 返回true/false
+deactivate UserFavoriteService
+UserFavoriteController --> 前端: 200 OK boolean
+deactivate UserFavoriteController
+前端 -> 前端: 根据状态显示收藏/已收藏
+前端 --> 用户: 展示收藏状态
+deactivate 前端
+
+== 用户评分 ==
+
+用户 -> 前端: 选择评分星级
+activate 前端
+前端 -> UserRatingController: POST /api/ratings\n{userId, novelId, score}
+activate UserRatingController
+UserRatingController -> UserRatingService: saveRating(rating)
+activate UserRatingService
+UserRatingService -> 数据库: INSERT/UPDATE user_rating
+activate 数据库
+数据库 --> UserRatingService: 返回评分记录
+deactivate 数据库
+UserRatingService --> UserRatingController: 返回评分对象
+deactivate UserRatingService
+UserRatingController --> 前端: 201 Created {rating}
+deactivate UserRatingController
+前端 --> 用户: 评分成功提示
+deactivate 前端
+
+== 查看用户评分 ==
+
+用户 -> 前端: 进入我的评分
+activate 前端
+前端 -> UserRatingController: GET /api/ratings/user/{userId}
+activate UserRatingController
+UserRatingController -> UserRatingService: getRatingsByUserId(userId)
+activate UserRatingService
+UserRatingService -> 数据库: 查询用户评分
+activate 数据库
+数据库 --> UserRatingService: 返回评分列表
+deactivate 数据库
+UserRatingService --> UserRatingController: 返回评分列表
+deactivate UserRatingService
+UserRatingController --> 前端: 200 OK [Rating...]
+deactivate UserRatingController
+前端 --> 用户: 展示评分列表
+deactivate 前端
+
+@enduml

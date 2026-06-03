@@ -1,0 +1,375 @@
+/* bookshelf.wxss */
+.container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 用户信息区 */
+.user-info-section {
+  display: flex !important;
+  align-items: center;
+  padding: 32px 20px;
+  background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+  color: #1a1a1a;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 4px 16px rgba(255, 193, 7, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  margin-right: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+.user-info {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.user-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+  letter-spacing: 0.5px;
+}
+
+.user-desc {
+  font-size: 14px;
+  opacity: 0.8;
+  color: #333;
+}
+
+/* 标签切换 */
+.bookshelf-tabs {
+  display: flex;
+  margin: 16px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  padding: 6px;
+  gap: 6px;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 15px;
+  color: #666;
+  background-color: transparent;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+/* 书架内容区域 */
+.bookshelf-content {
+  flex: 1;
+  padding: 0 16px 16px;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.empty-placeholder {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.empty-text {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.empty-subtext {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 28px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  display: inline-block;
+  padding: 12px 36px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 24px;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* 内容区域 */
+.section {
+  background-color: transparent;
+}
+
+/* 小说网格 */
+.novel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.novel-item {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.novel-cover {
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 评分过的书列表样式 */
+.rated-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rated-book-item {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.book-cover-container {
+  width: 84px;
+  flex-shrink: 0;
+}
+
+.book-cover-container .novel-cover {
+  width: 84px;
+  aspect-ratio: 2/3;
+  margin-bottom: 0;
+  border-radius: 12px;
+}
+
+.book-info {
+  flex: 1;
+  margin-left: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-info .novel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.5;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.book-info .novel-meta {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.rating-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.rating-label {
+  font-size: 12px;
+  color: #888;
+}
+
+.rating-value {
+  font-size: 13px;
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.rating-date {
+  font-size: 11px;
+  color: #aaa;
+  margin-left: auto;
+}
+
+.comment-content {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 3px solid #4f46e5;
+}
+
+.delete-comment {
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-left: 12px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  font-weight: 500;
+}
+
+.delete-comment:active {
+  background-color: rgba(255, 107, 107, 0.15);
+  transform: scale(0.96);
+}
+
+.novel-cover image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.novel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.novel-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* 评分徽章 */
+.rating-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+  color: #ffffff;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.rating-text {
+  font-size: 11px;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 375px) {
+  .novel-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .bookshelf-tabs {
+    margin: 12px;
+  }
+  
+  .user-info-section {
+    padding: 28px 16px;
+  }
+  
+  .user-avatar {
+    width: 72px;
+    height: 72px;
+    margin-right: 14px;
+  }
+  
+  .user-name {
+    font-size: 20px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .novel-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .user-info-section {
+    padding: 36px 24px;
+  }
+  
+  .bookshelf-tabs {
+    margin: 20px;
+  }
+  
+  .bookshelf-content {
+    padding: 0 20px 20px;
+  }
+}

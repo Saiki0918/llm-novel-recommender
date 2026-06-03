@@ -1,0 +1,37 @@
+<!-- preference.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">偏好设置</text>
+    <text class="subtitle">选择您喜欢的小说类型，获得更精准的推荐</text>
+  </view>
+
+  <view class="tags-section">
+    <view class="tag-item" 
+          wx:for="{{allTags}}" 
+          wx:key="name"
+          bindtap="toggleTag"
+          data-tag="{{item.name}}"
+          class="{{selectedTags.includes(item.name) ? 'tag-selected' : ''}}"
+    >
+      <text class="tag-icon">{{item.icon}}</text>
+      <text class="tag-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="selected-tags" wx:if="{{selectedTags.length > 0}}">
+    <text class="section-title">已选择的标签 ({{selectedTags.length}}):</text>
+    <view class="selected-tags-list">
+      <view class="selected-tag-item" wx:for="{{selectedTags}}" wx:key="item">
+        <text>{{item}}</text>
+        <text class="remove-tag" bindtap="removeTag" data-tag="{{item}}">×</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-section">
+    <button class="clear-btn" bindtap="clearAll" type="default">清空选择</button>
+    <button class="save-btn" bindtap="savePreferences" loading="{{saving}}" type="primary">
+      {{saving ? '保存中...' : '保存设置'}}
+    </button>
+  </view>
+</view>

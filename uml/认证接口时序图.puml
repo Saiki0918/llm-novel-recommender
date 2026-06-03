@@ -1,0 +1,84 @@
+@startuml 认证接口时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceMessageAlign center
+skinparam noteBackgroundColor #f5f5f5
+skinparam noteBorderColor #666666
+
+actor 用户
+participant 前端
+participant AuthController
+participant AuthService
+database 用户数据库
+participant JwtUtils
+
+== 用户登录 ==
+
+用户 -> 前端: 输入用户名和密码
+activate 前端
+前端 -> AuthController: POST /api/auth/login\n{username, password}
+activate AuthController
+AuthController -> AuthService: login(username, password)
+activate AuthService
+AuthService -> 用户数据库: 查询用户信息
+activate 用户数据库
+用户数据库 --> AuthService: 返回用户信息
+deactivate 用户数据库
+AuthService -> AuthService: 验证密码
+AuthService -> JwtUtils: 生成JWT Token
+activate JwtUtils
+JwtUtils --> AuthService: 返回Token
+deactivate JwtUtils
+AuthService --> AuthController: {user, token}
+deactivate AuthService
+AuthController -> AuthController: 异步启动语义分析预加载
+AuthController --> 前端: 200 OK {user, token}
+deactivate AuthController
+前端 --> 用户: 登录成功，跳转首页
+deactivate 前端
+
+== 用户注册 ==
+
+用户 -> 前端: 填写注册信息
+activate 前端
+前端 -> AuthController: POST /api/auth/register\n{userInfo}
+activate AuthController
+AuthController -> AuthService: register(user)
+activate AuthService
+AuthService -> 用户数据库: 保存新用户
+activate 用户数据库
+用户数据库 --> AuthService: 返回已保存用户
+deactivate 用户数据库
+AuthService --> AuthController: 返回用户信息
+deactivate AuthService
+AuthController --> 前端: 201 Created {user}
+deactivate AuthController
+前端 --> 用户: 注册成功
+deactivate 前端
+
+== 微信登录 ==
+
+用户 -> 前端: 点击微信登录
+activate 前端
+前端 -> AuthController: POST /api/auth/wechat-login\n{code, userInfo}
+activate AuthController
+AuthController -> AuthService: wechatLogin(code, userInfo)
+activate AuthService
+AuthService -> AuthService: 验证微信code
+AuthService -> 用户数据库: 查询或创建用户
+activate 用户数据库
+用户数据库 --> AuthService: 返回用户信息
+deactivate 用户数据库
+AuthService -> JwtUtils: 生成JWT Token
+activate JwtUtils
+JwtUtils --> AuthService: 返回Token
+deactivate JwtUtils
+AuthService --> AuthController: {user, token}
+deactivate AuthService
+AuthController -> AuthController: 异步启动语义分析预加载
+AuthController --> 前端: 200 OK {user, token}
+deactivate AuthController
+前端 --> 用户: 登录成功
+deactivate 前端
+
+@enduml

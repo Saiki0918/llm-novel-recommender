@@ -1,0 +1,78 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Frontend" value="前端层&lt;br&gt;&lt;br&gt;微信小程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="450" y="30" width="280" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Controller" value="控制层 (Controller)&lt;br&gt;&lt;br&gt;AuthController&lt;br&gt;NovelController&lt;br&gt;RecommendationController&lt;br&gt;UserController&lt;br&gt;UserFavoriteController&lt;br&gt;UserRatingController&lt;br&gt;UserReviewController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="150" width="480" height="140" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Service" value="服务层 (Service)&lt;br&gt;&lt;br&gt;AuthService&lt;br&gt;NovelService&lt;br&gt;RecommendationService&lt;br&gt;UserService&lt;br&gt;AIService&lt;br&gt;SemanticCacheService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="330" width="480" height="140" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Algorithm" value="算法层 (Algorithm)&lt;br&gt;&lt;br&gt;CollaborativeFiltering&lt;br&gt;SemanticAnalysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1"> 
+       <mxGeometry x="40" y="330" width="260" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Repository" value="数据访问层 (Repository)&lt;br&gt;&lt;br&gt;UserRepository&lt;br&gt;NovelRepository&lt;br&gt;UserFavoriteRepository&lt;br&gt;UserRatingRepository&lt;br&gt;UserReviewRepository&lt;br&gt;RecommendationLogRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="510" width="480" height="140" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="MySQL" value="MySQL 8.0&lt;br&gt;&lt;br&gt;数据库" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="870" y="510" width="220" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Redis" value="Redis&lt;br&gt;&lt;br&gt;缓存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="870" y="330" width="220" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Qwen" value="通义千问 (Qwen)&lt;br&gt;&lt;br&gt;大语言模型" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="870" y="150" width="220" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Security" value="安全层 (Security)&lt;br&gt;&lt;br&gt;Spring Security&lt;br&gt;JWT认证" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" parent="1" vertex="1"> 
+       <mxGeometry x="40" y="150" width="260" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Frontend" target="Controller" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Controller" target="Service" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Service" target="Repository" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge4" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Repository" target="MySQL" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge5" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Service" target="Redis" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge6" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Service" target="Qwen" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge7" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Service" target="Algorithm" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge8" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;dashed=1;" parent="1" source="Security" target="Controller" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label1" value="HTTP请求" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="550" y="90" width="80" height="30" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label2" value="业务逻辑" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="550" y="270" width="80" height="30" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label3" value="数据持久化" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="550" y="450" width="80" height="30" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label4" value="语义分析" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="280" y="370" width="60" height="30" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label5" value="缓存读写" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="780" y="370" width="60" height="30" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label6" value="API调用" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="780" y="190" width="60" height="30" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label7" value="JDBC" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="780" y="550" width="60" height="30" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

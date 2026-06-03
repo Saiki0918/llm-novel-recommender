@@ -1,0 +1,93 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Actor" value="用户" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="350" width="30" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Actor2" value="管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="550" width="30" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase1" value="用户登录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="60" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase2" value="浏览小说排行榜" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="160" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase3" value="查看小说详情" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="260" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase4" value="搜索小说" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="360" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase5" value="收藏小说" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="520" y="60" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase6" value="为小说评分" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="520" y="160" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase7" value="发表评论" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="520" y="260" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase8" value="获取个性化推荐" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="520" y="360" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase9" value="设置偏好标签" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="520" y="460" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase10" value="管理小说数据" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="500" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase11" value="查看推荐日志" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="600" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" parent="1" source="Actor" target="UseCase1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" parent="1" source="Actor" target="UseCase2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" parent="1" source="Actor" target="UseCase3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge4" parent="1" source="Actor" target="UseCase4" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge5" parent="1" source="Actor" target="UseCase5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge6" parent="1" source="Actor" target="UseCase6" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge7" parent="1" source="Actor" target="UseCase7" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge8" parent="1" source="Actor" target="UseCase8" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge9" parent="1" source="Actor" target="UseCase9" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge10" parent="1" source="Actor2" target="UseCase10" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge11" parent="1" source="Actor2" target="UseCase11" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Extend1" value="微信登录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="740" y="60" width="140" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Extend2" value="账号密码登录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="740" y="160" width="140" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="ExtendEdge1" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="Extend1" target="UseCase1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="ExtendEdge2" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="Extend2" target="UseCase1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="ExtendLabel1" value="&lt;&lt;extend&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="530" y="70" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

@@ -1,0 +1,62 @@
+@startuml 大模型语义分析推荐流程图
+
+skinparam backgroundColor #FEFEFE
+skinparam activity {
+    BackgroundColor #dae8fc
+    BorderColor #6c8ebf
+    ArrowColor #6c8ebf
+}
+skinparam note {
+    BackgroundColor #f5f5f5
+    BorderColor #666666
+}
+
+start
+
+:构建用户偏好画像;
+
+fork
+  :获取用户高评分小说;
+  note right
+    评分≥4分
+    反映明确喜好
+  end note
+fork again
+  :获取用户收藏小说;
+  note right
+    收藏行为体现喜好
+  end note
+end fork
+
+:整合用户喜欢的小说信息;
+note right
+  整合内容：
+  - 标题
+  - 作者
+  - 标签
+  - 简介
+  - 详细介绍
+end note
+
+:生成用户偏好描述;
+
+:大模型语义相似度计算;
+note right
+  模型：qwen-turbo-1101
+  参数：temperature=0.7, top_p=0.8, max_tokens=500
+  API间隔：1000ms
+end note
+
+:获取相似度分数和推荐理由;
+note right
+  理由长度：50-100字
+  基于题材和风格说明推荐理由
+end note
+
+:按语义相似度排序;
+
+:生成最终推荐结果;
+
+stop
+
+@enduml

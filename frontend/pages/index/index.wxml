@@ -1,0 +1,116 @@
+<!-- index.wxml -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <navigator url="/pages/search/search" class="search-input">
+      <text class="search-placeholder">搜索小说、作者</text>
+    </navigator>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="swiper-container">
+    <swiper indicator-dots="true" autoplay="true" interval="3000" duration="1000" circular="true">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item {{item.bgClass}}">
+          <view class="banner-content">
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-subtitle">{{item.subtitle}}</text>
+            <view class="banner-decor">📚</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-nav">
+    <view class="category-item" bindtap="goToCategory" data-type="all">
+      <text class="category-icon">📚</text>
+      <text class="category-name">全部分类</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="xuanhuan">
+      <text class="category-icon">⚡</text>
+      <text class="category-name">玄幻</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="xianxia">
+      <text class="category-icon">🏮</text>
+      <text class="category-name">仙侠</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="wuxia">
+      <text class="category-icon">⚔️</text>
+      <text class="category-name">武侠</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="history">
+      <text class="category-icon">📜</text>
+      <text class="category-name">历史</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="city">
+      <text class="category-icon">🌆</text>
+      <text class="category-name">都市</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="scifi">
+      <text class="category-icon">🚀</text>
+      <text class="category-name">科幻</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="game">
+      <text class="category-icon">🎮</text>
+      <text class="category-name">游戏</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="military">
+      <text class="category-icon">⚔️</text>
+      <text class="category-name">军事</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="lingyi">
+      <text class="category-icon">👻</text>
+      <text class="category-name">灵异</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="erciyuan">
+      <text class="category-icon">🎨</text>
+      <text class="category-name">二次元</text>
+    </view>
+  </view>
+
+  <!-- 排行榜标签 -->
+  <view class="ranking-tabs">
+    <view class="ranking-tab {{currentRanking === item.id ? 'active' : ''}}" 
+          wx:for="{{rankingTabs}}" 
+          wx:key="id"
+          bindtap="switchRanking" 
+          data-id="{{item.id}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 排行榜内容 -->
+  <view class="section">
+    <view class="novel-grid">
+      <view class="novel-item" 
+            wx:for="{{rankingNovels}}" 
+            wx:key="id"
+            bindtap="goToNovelDetail" 
+            data-id="{{item.id}}">
+        <view class="novel-cover">
+          <image src="{{item.coverImage || ''}}" mode="aspectFill"></image>
+          <view class="novel-rank" wx:if="{{index < 3}}">
+          <text class="rank-text" style="color: {{index === 0 ? '#ff4444' : (index === 1 ? '#ff9500' : '#ffcc00')}};">{{index + 1}}</text>
+        </view>
+        <view class="novel-rank normal" wx:else>
+          <text class="rank-text">{{index + 1}}</text>
+        </view>
+        </view>
+        <text class="novel-title" number-of-lines="2">{{item.title}}</text>
+        <text class="novel-meta">{{item.type}} · {{item.author}}</text>
+      </view>
+      <!-- 查看更多按钮 -->
+      <view class="novel-item view-more-item" 
+            bindtap="goToRankingDetail" 
+            data-type="{{currentRanking}}">
+        <view class="view-more-cover">
+          <text class="view-more-text">查看更多</text>
+          <text class="view-more-arrow">→</text>
+        </view>
+      </view>
+
+    </view>
+  </view>
+</view>

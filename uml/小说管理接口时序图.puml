@@ -1,0 +1,108 @@
+@startuml 小说管理接口时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceMessageAlign center
+skinparam noteBackgroundColor #f5f5f5
+skinparam noteBorderColor #666666
+
+actor 用户
+participant 前端
+participant NovelController
+participant NovelService
+database 小说数据库
+
+== 获取小说列表 ==
+
+用户 -> 前端: 浏览小说列表
+activate 前端
+前端 -> NovelController: GET /novels?page=0&size=10&sort=popular
+activate NovelController
+NovelController -> NovelService: getAllNovels(page, size)
+activate NovelService
+NovelService -> 小说数据库: 查询小说列表
+activate 小说数据库
+小说数据库 --> NovelService: 返回小说列表
+deactivate 小说数据库
+NovelService --> NovelController: 返回小说列表
+deactivate NovelService
+NovelController --> 前端: 200 OK [Novel...]
+deactivate NovelController
+前端 --> 用户: 展示小说列表
+deactivate 前端
+
+== 搜索小说 ==
+
+用户 -> 前端: 输入搜索关键词
+activate 前端
+前端 -> NovelController: GET /novels/search?keyword=xxx&page=0&size=10
+activate NovelController
+NovelController -> NovelService: searchNovelsByKeyword(keyword, page, size)
+activate NovelService
+NovelService -> 小说数据库: 模糊搜索标题、作者、标签
+activate 小说数据库
+小说数据库 --> NovelService: 返回搜索结果
+deactivate 小说数据库
+NovelService --> NovelController: 返回搜索结果
+deactivate NovelService
+NovelController --> 前端: 200 OK [Novel...]
+deactivate NovelController
+前端 --> 用户: 展示搜索结果
+deactivate 前端
+
+== 查看小说详情 ==
+
+用户 -> 前端: 点击某本小说
+activate 前端
+前端 -> NovelController: GET /novels/{id}
+activate NovelController
+NovelController -> NovelService: getNovelById(id)
+activate NovelService
+NovelService -> 小说数据库: 查询小说详情
+activate 小说数据库
+小说数据库 --> NovelService: 返回小说信息
+deactivate 小说数据库
+NovelService --> NovelController: 返回小说信息
+deactivate NovelService
+NovelController --> 前端: 200 OK Novel
+deactivate NovelController
+前端 --> 用户: 展示小说详情
+deactivate 前端
+
+== 增加点击量 ==
+
+用户 -> 前端: 查看小说详情
+activate 前端
+前端 -> NovelController: POST /novels/novel-id/{novelId}/click
+activate NovelController
+NovelController -> NovelService: increaseClickCountByNovelId(novelId)
+activate NovelService
+NovelService -> 小说数据库: 更新点击量 +1
+activate 小说数据库
+小说数据库 --> NovelService: 更新成功
+deactivate 小说数据库
+NovelService --> NovelController: 操作成功
+deactivate NovelService
+NovelController --> 前端: 200 OK
+deactivate NovelController
+deactivate 前端
+
+== 获取热门排行 ==
+
+用户 -> 前端: 点击热门排行
+activate 前端
+前端 -> NovelController: GET /novels/top/click?page=0&size=10
+activate NovelController
+NovelController -> NovelService: getTopClickNovels(page, size)
+activate NovelService
+NovelService -> 小说数据库: 按点击量降序查询
+activate 小说数据库
+小说数据库 --> NovelService: 返回排行结果
+deactivate 小说数据库
+NovelService --> NovelController: 返回排行结果
+deactivate NovelService
+NovelController --> 前端: 200 OK [Novel...]
+deactivate NovelController
+前端 --> 用户: 展示热门排行
+deactivate 前端
+
+@enduml

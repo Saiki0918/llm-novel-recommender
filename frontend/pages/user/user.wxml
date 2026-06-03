@@ -1,0 +1,130 @@
+<!-- user.wxml -->
+<view class="container">
+  <!-- 用户信息区 -->
+  <view class="user-info-section" bindtap="goToLogin">
+    <image class="user-avatar" src="{{isLogin ? (userInfo.avatar ? userInfo.avatar : 'https://via.placeholder.com/100?text=用户头像') : 'https://via.placeholder.com/100?text=点击登录'}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <text class="user-name">{{isLogin ? userInfo.username : '点击登录'}}</text>
+      <text class="user-desc">{{isLogin ? (userInfo.email || '') : '登录后享受更多功能'}}</text>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section" wx:if="{{isLogin}}">
+    <view class="stat-item" bindtap="goToFavorites">
+      <text class="stat-number">{{favoritesCount}}</text>
+      <text class="stat-label">我的收藏</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="goToRatings">
+      <text class="stat-number">{{ratingsCount}}</text>
+      <text class="stat-label">我的评分</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section">
+    <view class="menu-item admin-menu" wx:if="{{isLogin && userInfo.isAdmin}}" bindtap="goToAdmin">
+      <text class="menu-icon">🔧</text>
+      <text class="menu-text">管理员后台</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+    <view class="menu-item" bindtap="goToPreferences">
+      <text class="menu-icon">🎯</text>
+      <text class="menu-text">偏好设置</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+    <view class="menu-item" bindtap="goToServerSettings">
+      <text class="menu-icon">🌐</text>
+      <text class="menu-text">服务器设置</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+    <view class="menu-item" bindtap="goToSettings">
+      <text class="menu-icon">⚙️</text>
+      <text class="menu-text">个人设置</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+    <view class="menu-item" bindtap="goToAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于我们</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback">
+      <text class="menu-icon">📝</text>
+      <text class="menu-text">意见反馈</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+    <view class="menu-item" wx:if="{{isLogin}}" bindtap="logout">
+      <text class="menu-icon">🚪</text>
+      <text class="menu-text">退出登录</text>
+      <text class="arrow-icon">➡️</text>
+    </view>
+  </view>
+
+  <!-- 关于我们弹窗 -->
+  <view class="modal-mask" wx:if="{{showAboutModal}}" bindtap="closeAboutModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">关于我们</text>
+      </view>
+      <view class="modal-body">
+        <view class="about-item">
+          <text class="about-label">应用名称</text>
+          <text class="about-value">小说智能推荐</text>
+        </view>
+        <view class="about-item">
+          <text class="about-label">版本号</text>
+          <text class="about-value">1.0.0</text>
+        </view>
+        <view class="about-item">
+          <text class="about-label">开发团队</text>
+          <text class="about-value">毕业设计项目组</text>
+        </view>
+        <view class="about-desc">
+          <text>这是一个基于智能算法的小说推荐平台，为用户提供个性化的小说推荐服务。</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn" bindtap="closeAboutModal">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 意见反馈弹窗 -->
+  <view class="modal-mask" wx:if="{{showFeedbackModal}}" bindtap="closeFeedbackModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header feedback-header">
+        <text class="modal-title">意见反馈</text>
+      </view>
+      <view class="modal-body">
+        <view class="feedback-desc">
+          <text>如有任何问题或建议，请通过以下方式联系我们：</text>
+        </view>
+        <view class="contact-item">
+          <text class="contact-icon">📧</text>
+          <view class="contact-info">
+            <text class="contact-label">邮箱</text>
+            <text class="contact-value">feedback@example.com</text>
+          </view>
+        </view>
+        <view class="contact-item">
+          <text class="contact-icon">💬</text>
+          <view class="contact-info">
+            <text class="contact-label">微信</text>
+            <text class="contact-value">WeChatID123</text>
+          </view>
+        </view>
+        <view class="contact-item">
+          <text class="contact-icon">📱</text>
+          <view class="contact-info">
+            <text class="contact-label">电话</text>
+            <text class="contact-value">138-0000-0000</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn" bindtap="closeFeedbackModal">知道了</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,166 @@
+@startuml 系统接口类图
+
+skinparam backgroundColor #FEFEFE
+skinparam classAttributeIconSize 0
+skinparam noteBackgroundColor #f5f5f5
+skinparam noteBorderColor #666666
+
+package "Controller层" {
+    class AuthController {
+        + login(credentials): ResponseEntity
+        + wechatLogin(wechatData): ResponseEntity
+        + register(user): ResponseEntity
+    }
+    
+    class RecommendationController {
+        + getPopularRecommendations(limit): ResponseEntity
+        + getTagBasedRecommendations(userId, limit): ResponseEntity
+        + getRatingBasedRecommendations(userId, limit): ResponseEntity
+        + getHybridRecommendations(userId, limit): ResponseEntity
+        + getSemanticRecommendations(userId, limit): ResponseEntity
+        + getRandomRecommendations(limit): ResponseEntity
+        + getSimilarUsers(userId, limit): ResponseEntity
+        + preloadSemanticRecommendation(userId, limit): ResponseEntity
+    }
+    
+    class NovelController {
+        + getAllNovels(page, size, status, sort): ResponseEntity
+        + getNovelById(id): ResponseEntity
+        + searchNovelsByTitle(title): ResponseEntity
+        + searchNovelsByAuthor(author): ResponseEntity
+        + searchNovelsByKeyword(keyword, page, size): ResponseEntity
+        + getTopClickNovels(page, size): ResponseEntity
+        + getTopRecommendNovels(page, size): ResponseEntity
+        + getNovelsByTagId(tagId, page, size): ResponseEntity
+        + increaseClickCount(novelId): ResponseEntity
+        + createNovel(novel): ResponseEntity
+        + updateNovel(id, novel): ResponseEntity
+        + deleteNovel(id): ResponseEntity
+    }
+    
+    class UserFavoriteController {
+        + getAllFavorites(page, size): ResponseEntity
+        + getFavoritesByUserId(userId): ResponseEntity
+        + createFavorite(requestData): ResponseEntity
+        + deleteFavorite(id): ResponseEntity
+        + deleteFavoriteByUserIdAndNovelId(userId, novelId): ResponseEntity
+        + existsByUserIdAndNovelId(userId, novelId): ResponseEntity
+    }
+    
+    class UserRatingController {
+        + getAllRatings(page, size): ResponseEntity
+        + getRatingsByUserId(userId): ResponseEntity
+        + getRatingsByNovelId(novelId): ResponseEntity
+        + createRating(rating): ResponseEntity
+        + updateRating(id, rating): ResponseEntity
+        + deleteRating(id): ResponseEntity
+    }
+}
+
+package "Service层" {
+    class AuthService {
+        + login(username, password): Map
+        + wechatLogin(code, userInfo): Map
+        + register(user): User
+    }
+    
+    class RecommendationService {
+        + recommendByPopularity(limit): List
+        + recommendByUserTags(userId, limit): List
+        + recommendByUserRating(userId, limit): List
+        + recommendByHybrid(userId, limit): List
+        + recommendBySemanticWithReasons(userId, limit): Map
+        + recommendRandom(limit): List
+        + preloadSemanticRecommendation(userId, limit): void
+    }
+    
+    class NovelService {
+        + getAllNovels(page, size): List
+        + getNovelById(id): Novel
+        + searchNovelsByTitle(title): List
+        + searchNovelsByKeyword(keyword, page, size): List
+        + getTopClickNovels(page, size): List
+        + saveNovel(novel): Novel
+        + deleteNovel(id): void
+        + increaseClickCount(id): void
+    }
+    
+    class UserFavoriteService {
+        + getAllFavorites(page, size): List
+        + getFavoritesByUserId(userId): List
+        + saveFavorite(favorite): UserFavorite
+        + deleteFavorite(id): void
+        + existsByUserIdAndNovelId(userId, novelId): boolean
+    }
+    
+    class UserRatingService {
+        + getAllRatings(page, size): List
+        + getRatingsByUserId(userId): List
+        + saveRating(rating): UserRating
+        + deleteRating(id): void
+    }
+}
+
+package "Entity层" {
+    class User {
+        - id: Long
+        - username: String
+        - password: String
+        - email: String
+        - avatar: String
+        - createdAt: LocalDateTime
+    }
+    
+    class Novel {
+        - id: Integer
+        - novelId: Long
+        - title: String
+        - author: String
+        - tags: String
+        - introduction: String
+        - detailDescription: String
+        - coverUrl: String
+        - totalClick: Long
+        - totalRecommend: Long
+        - status: String
+        - createdAt: LocalDateTime
+    }
+    
+    class UserFavorite {
+        - id: Long
+        - userId: Long
+        - novelId: Long
+        - createdAt: LocalDateTime
+    }
+    
+    class UserRating {
+        - id: Long
+        - userId: Long
+        - novelId: Long
+        - score: Integer
+        - createdAt: LocalDateTime
+    }
+}
+
+AuthController --> AuthService
+RecommendationController --> RecommendationService
+NovelController --> NovelService
+UserFavoriteController --> UserFavoriteService
+UserRatingController --> UserRatingService
+
+AuthService --> User
+RecommendationService --> Novel
+RecommendationService --> UserFavorite
+RecommendationService --> UserRating
+NovelService --> Novel
+UserFavoriteService --> UserFavorite
+UserRatingService --> UserRating
+
+note right of RecommendationService
+  混合推荐策略：
+  1. 候选集生成（4个来源）
+  2. 大模型语义分析排序
+  3. 返回推荐结果
+end note
+
+@enduml

@@ -1,0 +1,77 @@
+
+@startuml 推荐策略流程图
+!theme plain
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam rectangle {
+    BackgroundColor #E8F4FD
+    BorderColor #2196F3
+    BorderThickness 2
+}
+skinparam diamond {
+    BackgroundColor #FFF3E0
+    BorderColor #FF9800
+    BorderThickness 2
+}
+skinparam arrow {
+    Color #333333
+    Thickness 1.5
+}
+
+title 6种推荐策略详解
+
+start
+
+:用户访问推荐;
+
+if (选择推荐策略?) then (人气推荐)
+  :按热门排序;
+  :展示平台热门小说;
+elseif (标签推荐)
+  :基于用户偏好;
+  :精准匹配标签;
+elseif (协同过滤)
+  :多特征融合;
+  :计算相似度;
+elseif (混合推荐+语义分析)
+  :大模型理解;
+  :内容与需求;
+elseif (相似推荐)
+  :基于浏览当前小说;
+  :进行相似推荐;
+else (随机推荐)
+  :打破茧房;
+  :保证多样性;
+endif
+
+:生成推荐列表;
+
+stop
+
+note right of :按热门排序;
+  01 人气推荐
+end note
+
+note right of :基于用户偏好;
+  02 标签推荐
+end note
+
+note right of :多特征融合;
+  03 协同过滤
+end note
+
+note right of :大模型理解;
+  04 混合推荐+语义分析
+end note
+
+note right of :基于浏览当前小说;
+  05 相似推荐
+end note
+
+note right of :打破茧房;
+  06 随机推荐
+end note
+
+@enduml
+

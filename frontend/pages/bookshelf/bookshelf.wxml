@@ -1,0 +1,86 @@
+<view class="container">
+  <!-- 顶部用户信息栏 -->
+  <view class="user-info-section" bindtap="goToLogin">
+    <image class="user-avatar" src="{{userInfo.avatar || 'https://via.placeholder.com/100?text=用户头像'}}" mode="aspectFill" catchtap="previewAvatar"></image>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.username || '点击登录'}}</text>
+      <text class="user-desc" wx:if="{{userInfo.email}}">{{userInfo.email}}</text>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="bookshelf-tabs">
+    <view class="tab-item {{currentTab === 'favorites' ? 'active' : ''}}" bindtap="switchTab" data-tab="favorites">
+      收藏
+    </view>
+    <view class="tab-item {{currentTab === 'rated' ? 'active' : ''}}" bindtap="switchTab" data-tab="rated">
+      评分过的书
+    </view>
+  </view>
+
+  <!-- 书架内容 -->
+  <view class="bookshelf-content">
+    <!-- 空状态 -->
+    <view wx:if="{{currentTab === 'favorites' && favorites.length === 0}}" class="empty-state">
+      <view class="empty-placeholder">❤️</view>
+      <text class="empty-text">还没有收藏的小说</text>
+      <text class="empty-subtext">快去收藏喜欢的小说吧~</text>
+      <navigator url="/pages/recommend/recommend" class="btn-primary">去发现</navigator>
+    </view>
+
+    <view wx:elif="{{currentTab === 'rated' && ratedBooks.length === 0}}" class="empty-state">
+      <view class="empty-placeholder">⭐</view>
+      <text class="empty-text">还没有评分的小说</text>
+      <text class="empty-subtext">快去评分你读过的小说吧~</text>
+      <navigator url="/pages/recommend/recommend" class="btn-primary">去发现</navigator>
+    </view>
+
+    <!-- 收藏书架列表 -->
+    <view wx:elif="{{currentTab === 'favorites'}}" class="section">
+      <view class="novel-grid">
+        <view class="novel-item" 
+              wx:for="{{favorites}}" 
+              wx:key="id"
+              bindtap="goToNovelDetail" 
+              data-id="{{item.id}}">
+          <view class="novel-cover">
+            <image src="{{item.coverImage || ''}}" mode="aspectFill"></image>
+          </view>
+          <text class="novel-title" number-of-lines="2">{{item.title}}</text>
+          <text class="novel-meta">{{item.type || '未知'}} · {{item.author}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评分过的书列表 -->
+    <view wx:else class="section">
+      <view class="rated-books-list">
+        <view class="rated-book-item" 
+              wx:for="{{ratedBooks}}" 
+              wx:key="id"
+              bindtap="goToNovelDetail" 
+              data-id="{{item.id}}">
+          <view class="book-cover-container">
+            <view class="novel-cover">
+              <image src="{{item.coverImage || ''}}" mode="aspectFill"></image>
+              <view class="rating-badge">
+                <text class="rating-text">★{{item.userRating || item.rating}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="book-info">
+            <text class="novel-title" number-of-lines="2">{{item.title}}</text>
+            <text class="novel-meta">{{item.type || '未知'}} · {{item.author}}</text>
+            <text class="comment-content" wx:if="{{item.comment}}">{{item.comment}}</text>
+            <view class="rating-info">
+              <text class="rating-label">我的评分：</text>
+              <text class="rating-value">{{item.userRating || item.rating}}/5</text>
+              <text class="rating-date" wx:if="{{item.ratingDate}}">{{item.ratingDate}}</text>
+              <text class="delete-comment" catchtap="deleteComment" data-review-id="{{item.reviewId}}" wx:if="{{item.reviewId}}">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

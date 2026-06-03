@@ -1,0 +1,52 @@
+/* rating.wxss */
+.rating-component {
+  display: flex;
+  align-items: center;
+}
+
+.stars-container {
+  display: flex;
+  align-items: center;
+}
+
+.star-icon {
+  transition: transform 0.2s ease;
+}
+
+/* 不同尺寸的星星 */
+.star-icon.small {
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+}
+
+.star-icon.medium {
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+}
+
+.star-icon.large {
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+
+.rating-text {
+  font-size: 12px;
+  color: var(--warning-color);
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+/* 小尺寸的评分文本 */
+.rating-component .rating-text.small {
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+/* 大尺寸的评分文本 */
+.rating-component .rating-text.large {
+  font-size: 14px;
+  margin-left: 8px;
+}

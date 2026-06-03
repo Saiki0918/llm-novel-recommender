@@ -1,0 +1,91 @@
+
+@startuml 推荐策略图
+!theme plain
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam rectangle {
+    BackgroundColor #E8F4FD
+    BorderColor #2196F3
+    BorderThickness 2
+}
+skinparam arrow {
+    Color #333333
+    Thickness 1.5
+}
+
+title 6种推荐策略详解
+
+package "推荐系统" {
+    
+    rectangle "人气推荐" as pop {
+        :按热门排序;
+        :展示平台热门小说;
+    }
+    
+    rectangle "标签推荐" as tag {
+        :基于用户偏好;
+        :精准匹配标签;
+    }
+    
+    rectangle "协同过滤" as cf {
+        :多特征融合;
+        :计算相似度;
+    }
+    
+    rectangle "混合推荐+语义分析" as hybrid {
+        :大模型理解;
+        :内容与需求;
+    }
+    
+    rectangle "相似推荐" as similar {
+        :基于浏览当前小说;
+        :进行相似推荐;
+    }
+    
+    rectangle "随机推荐" as random {
+        :打破茧房;
+        :保证多样性;
+    }
+}
+
+:用户;
+:用户; --&gt; pop
+:用户; --&gt; tag
+:用户; --&gt; cf
+:用户; --&gt; hybrid
+:用户; --&gt; similar
+:用户; --&gt; random
+
+note right of pop
+  01 人气推荐
+  按热门排序，展示平台热门小说
+end note
+
+note right of tag
+  02 标签推荐
+  基于用户偏好，精准匹配标签
+end note
+
+note right of cf
+  03 协同过滤
+  多特征融合，计算相似度
+end note
+
+note right of hybrid
+  04 混合推荐+语义分析
+  大模型理解内容与需求
+end note
+
+note right of similar
+  05 相似推荐
+  基于浏览当前小说内容，进行相似推荐
+end note
+
+note right of random
+  06 随机推荐
+  打破茧房，保证多样性
+end note
+
+@enduml
+

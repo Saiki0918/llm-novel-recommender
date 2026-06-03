@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小说智能推荐",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light",
+  "usingComponents": {}
+}

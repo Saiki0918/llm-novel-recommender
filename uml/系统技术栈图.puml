@@ -1,0 +1,81 @@
+@startuml 系统开发技术栈
+
+skinparam componentStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam rectangle {
+    BackgroundColor #dae8fc
+    BorderColor #6c8ebf
+}
+skinparam database {
+    BackgroundColor #d5e8d4
+    BorderColor #82b366
+}
+skinparam note {
+    BackgroundColor #fff2cc
+    BorderColor #d6b656
+}
+
+package "前端层" {
+    [微信小程序] as frontend
+}
+
+package "后端框架层" {
+    [Spring Boot 3.2.1] as springboot
+    [Spring Security] as security
+    [Spring Data JPA] as jpa
+}
+
+package "算法与服务层" {
+    [协同过滤算法] as cf
+    [语义分析算法] as sa
+    [通义千问大模型] as qwen
+}
+
+package "数据存储层" {
+    database "MySQL 8.0" as mysql
+    database "Redis" as redis
+}
+
+package "安全认证层" {
+    [JWT令牌认证] as jwt
+    [BCrypt密码加密] as bcrypt
+}
+
+frontend -down-> springboot : HTTP请求
+springboot -down-> security
+springboot -down-> jpa
+jpa -down-> mysql
+springboot -down-> redis
+springboot -down-> cf
+springboot -down-> sa
+sa -right-> qwen : API调用
+security -down-> jwt
+security -down-> bcrypt
+
+note bottom of frontend
+  微信小程序
+  前端界面
+end note
+
+note bottom of springboot
+  后端核心框架
+  RESTful API
+end note
+
+note bottom of mysql
+  主数据库
+  持久化存储
+end note
+
+note bottom of redis
+  缓存
+  提升性能
+end note
+
+note right of qwen
+  大语言模型
+  语义分析
+  推荐理由生成
+end note
+
+@enduml

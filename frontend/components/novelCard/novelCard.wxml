@@ -1,0 +1,25 @@
+<!-- novelCard.wxml -->
+<view class="novel-card" bindtap="onCardTap" data-id="{{novel.id}}">
+  <view class="novel-cover">
+    <image src="{{novel.coverImage}}" mode="aspectFill" binderror="onImageError" data-id="{{novel.id}}"></image>
+    <view class="cover-placeholder" wx:if="!novel.coverImage || novel.coverError">{{novel.title ? novel.title.charAt(0) : '📚'}}</view>
+  </view>
+  <view class="novel-info">
+    <text class="novel-title" number-of-lines="2">{{novel.title}}</text>
+    <text class="novel-author">{{novel.author}}</text>
+    <view class="novel-meta">
+      <view class="novel-rating">
+        <text class="rating-star">★</text>
+        <text class="rating-value">{{novel.rating || 0}}</text>
+      </view>
+      <text class="novel-type">{{novel.type}}</text>
+    </view>
+    <view class="novel-tags" wx:if="{{novel.tags && novel.tags.length > 0}}">
+      <text class="tag" wx:for="{{novel.tags}}" wx:key="{{index}}">{{item}}</text>
+    </view>
+    <view class="novel-reason" wx:if="{{reason}}">
+      <text class="reason-title">推荐理由：</text>
+      <text class="reason-content">{{reason}}</text>
+    </view>
+  </view>
+</view>

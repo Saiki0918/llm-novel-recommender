@@ -1,0 +1,143 @@
+<!-- novelDetail.wxml -->
+<view class="container">
+  <!-- 小说封面和基本信息 -->
+  <view class="novel-header">
+    <view class="novel-cover">
+      <image src="{{novel.coverImage || ''}}" mode="aspectFill"></image>
+    </view>
+    <view class="novel-info">
+        <text class="novel-title">{{novel.title}}</text>
+        <text class="novel-author">{{novel.author}}</text>
+        <view class="novel-meta">
+          <text class="novel-type">{{novel.type}}</text>
+        </view>
+        <view class="novel-stats">
+          <text class="stat-item">点击：{{novel.formattedClick}}</text>
+          <text class="stat-item">推荐：{{novel.formattedRecommend}}</text>
+        </view>
+        <view class="novel-tags">
+          <text class="tag" wx:for="{{novel.tags}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+  </view>
+
+  <!-- 小说简介 -->
+  <view class="novel-intro">
+    <view class="section-title">小说简介</view>
+    <text class="intro-content">{{novel.intro}}</text>
+  </view>
+
+  <!-- 相似推荐 -->
+  <view class="similar-section" wx:if="{{similarNovels.length > 0}}">
+    <view class="section-title">相似推荐</view>
+    <scroll-view class="similar-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="similar-list">
+        <view class="similar-item" wx:for="{{similarNovels}}" wx:key="id" data-novel-id="{{item.id}}" bindtap="goToNovelDetail">
+          <view class="similar-cover">
+            <image src="{{item.coverImage}}" mode="aspectFill"></image>
+          </view>
+          <view class="similar-info">
+            <text class="similar-title">{{item.title}}</text>
+            <text class="similar-author">{{item.author}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐理由 -->
+  <view class="recommend-reason" wx:if="{{reason}}">
+    <view class="reason-header">
+      <text class="reason-icon">✨</text>
+      <text class="section-title">AI个性化推荐</text>
+    </view>
+    <view class="reason-bubble">
+      <text class="reason-content">{{reason}}</text>
+    </view>
+    <view class="reason-footer">
+      <text class="reason-tag">基于你的阅读偏好</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <view class="rating-display">
+      <text class="rating-score">{{novel.rating}}</text>
+      <text class="rating-label">评分</text>
+      <view class="stars-mini">
+        <text class="star-mini {{item ? 'on' : ''}}" wx:for="{{stars}}" wx:key="index">{{item ? '★' : '☆'}}</text>
+      </view>
+    </view>
+    <button class="btn-favorite {{isFavorite ? 'favorited' : ''}}" bindtap="toggleFavorite">
+      <text class="favorite-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="favorite-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </button>
+  </view>
+  
+  <!-- 评论区域 -->
+  <view class="reviews-section">
+    <view class="section-title">用户评论</view>
+    
+    <!-- 评论列表 -->
+    <view class="review-list">
+      <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+        <view class="review-header">
+          <view class="user-info">
+            <text class="user-avatar">👤</text>
+            <text class="user-name {{item.username && item.username.length > 8 ? 'truncated' : ''}}" 
+                  data-full-name="{{item.username && item.username !== 'undefined' ? item.username : '用户' + ((Number(item.user_id) || 0) % 10000)}}"
+                  bindtap="showFullUserName">
+              {{item.username && item.username !== 'undefined' && item.username.length > 8 ? item.username.substring(0, 8) + '...' : (item.username && item.username !== 'undefined' ? item.username : '用户' + ((Number(item.user_id) || 0) % 10000))}}
+            </text>
+          </view>
+          <view class="review-meta">
+            <view class="review-rating">
+              <text class="star {{item.rating >= 1 ? 'star-on' : 'star-off'}}">{{item.rating >= 1 ? '★' : '☆'}}</text>
+              <text class="star {{item.rating >= 2 ? 'star-on' : 'star-off'}}">{{item.rating >= 2 ? '★' : '☆'}}</text>
+              <text class="star {{item.rating >= 3 ? 'star-on' : 'star-off'}}">{{item.rating >= 3 ? '★' : '☆'}}</text>
+              <text class="star {{item.rating >= 4 ? 'star-on' : 'star-off'}}">{{item.rating >= 4 ? '★' : '☆'}}</text>
+              <text class="star {{item.rating >= 5 ? 'star-on' : 'star-off'}}">{{item.rating >= 5 ? '★' : '☆'}}</text>
+              <text class="rating-value">{{item.rating || 0}}</text>
+            </view>
+            <text class="review-date">{{item.created_at}}</text>
+          </view>
+        </view>
+        <view class="review-content">{{item.comment || '暂无评论内容'}}</view>
+      </view>
+      
+      <!-- 空评论提示 -->
+      <view class="empty-reviews" wx:if="{{reviews.length === 0}}">
+        <text>暂无评论，快来写下你的看法吧！</text>
+      </view>
+    </view>
+    
+    <!-- 评论表单 -->
+    <view class="review-form">
+      <view class="form-title">写下你的评论</view>
+      
+      <!-- 评分选择 -->
+      <view class="rating-input">
+        <text class="rating-label">评分：</text>
+        <view class="stars">
+          <text class="star-item {{starIndex < userRating ? 'star-on' : 'star-off'}}" wx:for="{{5}}" wx:for-index="starIndex" wx:key="starIndex" data-rating="{{starIndex+1}}" bindtap="setRating">
+            {{starIndex < userRating ? '★' : '☆'}}
+          </text>
+        </view>
+      </view>
+      
+      <!-- 评论输入框 -->
+      <textarea placeholder="写下你的评论..." bindinput="onCommentInput" value="{{userComment}}" class="comment-input"></textarea>
+      
+      <!-- 提交按钮 -->
+      <button class="submit-btn" bindtap="submitReview">提交评论</button>
+    </view>
+  </view>
+  
+  <!-- 用户名完整显示弹窗 -->
+  <view class="user-name-modal" wx:if="{{showUserNameModal}}" bindtap="closeFullUserName">
+    <view class="user-name-modal-content" catchtap="stopPropagation">
+      <text class="user-name-modal-title">完整用户名</text>
+      <text class="user-name-modal-text">{{fullUserName}}</text>
+    </view>
+  </view>
+</view>

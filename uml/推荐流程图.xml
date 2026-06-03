@@ -1,0 +1,98 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Start" value="开始" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="40" width="120" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="CheckCache" value="检查Redis缓存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="140" width="180" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="DecisionCache" value="缓存命中?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="240" width="180" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="GenerateCandidates" value="生成候选小说集" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="370" width="180" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="CandidateDetail" value="• 协同过滤结果&lt;br&gt;• 标签匹配小说&lt;br&gt;• 作者作品&lt;br&gt;• 高人气小说" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=12;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="370" width="180" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Filter" value="过滤候选集" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="510" width="180" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="FilterDetail" value="• 去除已阅读&lt;br&gt;• 保留Top20" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=12;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="510" width="180" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="SemanticAnalysis" value="语义分析" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="610" width="180" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="SemanticDetail" value="• 构建用户偏好画像&lt;br&gt;• 调用通义千问API&lt;br&gt;• 计算语义相似度&lt;br&gt;• 生成推荐理由" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=12;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="610" width="180" height="120" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Sort" value="按相似度排序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="780" width="180" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="CacheResult" value="缓存推荐结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="880" width="180" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="End" value="返回推荐结果" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="980" width="120" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="Start" target="CheckCache" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="CheckCache" target="DecisionCache" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="DecisionCache" target="GenerateCandidates" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="410" y="320" as="sourcePoint" /> 
+       <mxPoint x="410" y="370" as="targetPoint" /> 
+       <Array as="points"> 
+         <mxPoint x="410" y="320" /> 
+         <mxPoint x="410" y="370" /> 
+       </Array> 
+     </mxCell> 
+     <mxCell id="Edge4" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="GenerateCandidates" target="Filter" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge5" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="Filter" target="SemanticAnalysis" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge6" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="SemanticAnalysis" target="Sort" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge7" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="Sort" target="CacheResult" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge8" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="CacheResult" target="End" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge9" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="DecisionCache" target="End" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="500" y="280" as="sourcePoint" /> 
+       <mxPoint x="760" y="280" as="targetPoint" /> 
+       <Array as="points"> 
+         <mxPoint x="500" y="280" /> 
+         <mxPoint x="760" y="280" /> 
+         <mxPoint x="760" y="1010" /> 
+         <mxPoint x="410" y="1010" /> 
+       </Array> 
+     </mxCell> 
+     <mxCell id="LabelYes" value="否" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="430" y="300" width="30" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="LabelNo" value="是" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="530" y="270" width="30" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail1" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="GenerateCandidates" target="CandidateDetail" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail2" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="Filter" target="FilterDetail" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail3" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="SemanticAnalysis" target="SemanticDetail" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

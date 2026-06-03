@@ -1,0 +1,82 @@
+<!-- server-settings.wxml -->
+<view class="container">
+  <!-- 说明文字 -->
+  <view class="tip-section">
+    <text class="tip-title">🌐 服务器地址设置</text>
+    <text class="tip-desc">配置后端服务器的IP地址和端口，确保前后端能够正常通信。</text>
+  </view>
+
+  <!-- 当前地址显示 -->
+  <view class="current-section">
+    <text class="current-label">当前地址</text>
+    <text class="current-value">{{currentBaseUrl}}</text>
+  </view>
+
+  <!-- 预设IP地址 -->
+  <view class="preset-section" wx:if="{{presetIps.length > 0}}">
+    <text class="preset-label">快速选择</text>
+    <view class="preset-list">
+      <view 
+        class="preset-item {{ipAddress === item.value ? 'active' : ''}}" 
+        wx:for="{{presetIps}}" 
+        wx:key="value"
+        bindtap="selectPresetIp"
+        data-ip="{{item.value}}"
+      >
+        <text class="preset-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- IP地址输入 -->
+  <view class="input-section">
+    <view class="input-label">自定义IP地址</view>
+    <view class="input-wrapper">
+      <text class="input-prefix">http://</text>
+      <input 
+        class="ip-input" 
+        value="{{ipAddress}}" 
+        bindinput="onIpChange"
+        placeholder="例如: 192.168.1.100"
+      />
+      <text class="input-suffix">:8080</text>
+    </view>
+  </view>
+
+  <!-- 测试连接按钮 -->
+  <button class="test-btn" bindtap="testConnection" loading="{{testing}}">
+    {{testing ? '测试中...' : '🧪 测试连接'}}
+  </button>
+
+  <!-- 保存按钮 -->
+  <button class="save-btn" bindtap="saveSettings">
+    💾 保存并应用
+  </button>
+
+  <!-- 提示信息 -->
+  <view class="result-section" wx:if="{{testResult}}">
+    <view class="result-icon">{{testResult.success ? '✅' : '❌'}}</view>
+    <text class="result-text">{{testResult.message}}</text>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="guide-section">
+    <text class="guide-title">📖 使用说明</text>
+    <view class="guide-item">
+      <text class="guide-dot">•</text>
+      <text class="guide-text">在电脑上运行 ipconfig 查看本机IP地址</text>
+    </view>
+    <view class="guide-item">
+      <text class="guide-dot">•</text>
+      <text class="guide-text">手机和电脑需连接同一WiFi网络</text>
+    </view>
+    <view class="guide-item">
+      <text class="guide-dot">•</text>
+      <text class="guide-text">确保后端服务已启动并监听8080端口</text>
+    </view>
+    <view class="guide-item">
+      <text class="guide-dot">•</text>
+      <text class="guide-text">先测试连接，确认无误后再保存</text>
+    </view>
+  </view>
+</view>

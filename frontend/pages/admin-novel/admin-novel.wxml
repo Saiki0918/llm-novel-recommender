@@ -1,0 +1,109 @@
+<!-- admin-novel.wxml -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <input class="search-placeholder" placeholder="搜索小说名称/作者" value="{{searchKeyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="searchNovels" />
+    </view>
+    <button class="add-btn" bindtap="showAddModal">
+      <text class="add-icon">+</text>
+      添加小说
+    </button>
+  </view>
+
+  <!-- 小说网格 -->
+  <view class="section">
+    <view class="novel-grid">
+      <view class="novel-item" wx:for="{{novels}}" wx:key="id">
+        <view class="novel-cover">
+          <image src="{{item.coverImage || ''}}" mode="aspectFill"></image>
+          <view class="novel-rank" wx:if="{{index < 3}}">
+            <text class="rank-text" style="color: {{index === 0 ? '#ff4444' : (index === 1 ? '#ff9500' : '#ffcc00')}};">{{index + 1}}</text>
+          </view>
+          <view class="novel-rank normal" wx:else>
+            <text class="rank-text">{{index + 1}}</text>
+          </view>
+        </view>
+        <text class="novel-title" number-of-lines="2">{{item.title}}</text>
+        <text class="novel-meta">{{item.author}}</text>
+        <view class="novel-actions">
+          <button class="action-btn edit-btn" bindtap="editNovel" data-id="{{item.id}}">编辑</button>
+          <button class="action-btn delete-btn" bindtap="deleteNovel" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+    <text>加载更多</text>
+  </view>
+
+  <!-- 空提示 -->
+  <view class="empty-tip" wx:if="{{novels.length === 0 && !loading}}">
+    <text>暂无小说数据</text>
+  </view>
+
+  <!-- 编辑/添加小说弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-header">
+        <text class="modal-title">{{isEdit ? '编辑小说' : '添加小说'}}</text>
+        <text class="close-btn" bindtap="hideModal">×</text>
+      </view>
+      <scroll-view class="modal-body" scroll-y="true">
+        <view class="form-item">
+          <text class="label">小说名称</text>
+          <input class="input" placeholder="请输入小说名称" value="{{formData.title}}" bindinput="onInputChange" data-field="title" />
+        </view>
+        <view class="form-item">
+          <text class="label">作者</text>
+          <input class="input" placeholder="请输入作者" value="{{formData.author}}" bindinput="onInputChange" data-field="author" />
+        </view>
+        <view class="form-item">
+          <text class="label">标签</text>
+          <input class="input" placeholder="多个标签用逗号分隔" value="{{formData.tags}}" bindinput="onInputChange" data-field="tags" />
+        </view>
+        <view class="form-item">
+          <text class="label">封面</text>
+          <view class="cover-upload">
+            <view class="cover-preview" wx:if="{{formData.coverPath}}" bindtap="chooseCover">
+              <image src="{{formData.coverPath}}" mode="aspectFill" class="preview-image"></image>
+              <text class="change-text">更换封面</text>
+            </view>
+            <view class="cover-placeholder" wx:else bindtap="chooseCover">
+              <text class="upload-icon">+</text>
+              <text class="upload-text">点击上传封面</text>
+            </view>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="label">简介</text>
+          <textarea class="textarea" placeholder="请输入简介" value="{{formData.summary}}" bindinput="onInputChange" data-field="summary" auto-height />
+        </view>
+        <view class="form-item">
+          <text class="label">详细简介</text>
+          <textarea class="textarea" placeholder="请输入详细简介" value="{{formData.introText}}" bindinput="onInputChange" data-field="introText" auto-height />
+        </view>
+        <view class="form-item">
+          <text class="label">字数</text>
+          <input class="input" type="number" placeholder="请输入字数" value="{{formData.wordCount}}" bindinput="onInputChange" data-field="wordCount" />
+        </view>
+        <view class="form-item">
+          <text class="label">详情URL</text>
+          <input class="input" placeholder="请输入详情URL" value="{{formData.detailUrl}}" bindinput="onInputChange" data-field="detailUrl" />
+        </view>
+        <view class="form-item">
+          <text class="label">状态</text>
+          <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+            <view class="picker">{{statusOptions[statusIndex].label}}</view>
+          </picker>
+        </view>
+      </scroll-view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideModal">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="saveNovel">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

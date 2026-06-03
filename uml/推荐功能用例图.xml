@@ -1,0 +1,126 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Actor" value="用户" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="350" width="30" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase1" value="人气推荐" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="60" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase2" value="标签推荐" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="180" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase3" value="协同过滤推荐" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="300" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase4" value="大模型语义分析推荐" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="420" width="180" height="90" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include1" value="基于点击量" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="50" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include2" value="基于推荐量" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="130" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include3" value="用户偏好标签匹配" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="170" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include4" value="基于用户相似度" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="290" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include5" value="评分相似度(0.4)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="260" width="140" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include6" value="标签相似度(0.3)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="320" width="140" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include7" value="收藏相似度(0.3)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="380" width="140" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include8" value="通义千问语义分析" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="410" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include9" value="个性化推荐理由" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="490" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" parent="1" source="Actor" target="UseCase1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" parent="1" source="Actor" target="UseCase2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" parent="1" source="Actor" target="UseCase3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge4" parent="1" source="Actor" target="UseCase4" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge1" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase1" target="Include1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge2" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase1" target="Include2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge3" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase2" target="Include3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge4" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase3" target="Include4" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge5" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="Include4" target="Include5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge6" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="Include4" target="Include6" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge7" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="Include4" target="Include7" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge8" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase4" target="Include8" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge9" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase4" target="Include9" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel1" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="60" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel2" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="140" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel3" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="180" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel4" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="300" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel5" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="600" y="270" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel6" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="600" y="330" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel7" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="600" y="390" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel8" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="420" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel9" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="500" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note1" value="适合新用户&lt;br&gt;无明确偏好" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="70" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note2" value="简单直观&lt;br&gt;快速推荐" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="190" width="140" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note3" value="发现潜在兴趣&lt;br&gt;多特征融合" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="880" y="310" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note4" value="核心特色&lt;br&gt;深入理解语义&lt;br&gt;可解释性强" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="440" width="140" height="80" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

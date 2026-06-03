@@ -1,0 +1,75 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="User" value="User&lt;br&gt;+ id: Long&lt;br&gt;+ wechatId: String&lt;br&gt;+ unionid: String&lt;br&gt;+ nickname: String&lt;br&gt;+ avatarUrl: String&lt;br&gt;+ username: String&lt;br&gt;+ passwordHash: String&lt;br&gt;+ createdAt: Date&lt;br&gt;+ isActive: Boolean&lt;br&gt;+ lastLoginAt: Date&lt;br&gt;+ loginType: String" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="40" y="40" width="220" height="260" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Novel" value="Novel&lt;br&gt;+ id: Integer&lt;br&gt;+ novelId: Long&lt;br&gt;+ title: String&lt;br&gt;+ author: String&lt;br&gt;+ tags: String&lt;br&gt;+ status: String&lt;br&gt;+ summary: String&lt;br&gt;+ introText: String&lt;br&gt;+ totalClick: Long&lt;br&gt;+ totalRecommend: Long&lt;br&gt;+ coverPath: String&lt;br&gt;+ createdAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="40" width="220" height="260" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UserReview" value="UserReview&lt;br&gt;+ id: Long&lt;br&gt;+ userId: Long&lt;br&gt;+ novelId: Long&lt;br&gt;+ rating: Integer&lt;br&gt;+ content: String&lt;br&gt;+ createdAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="560" y="40" width="220" height="160" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UserFavorite" value="UserFavorite&lt;br&gt;+ id: Long&lt;br&gt;+ userId: Long&lt;br&gt;+ novelId: Long&lt;br&gt;+ createdAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="560" y="240" width="220" height="130" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UserPreference" value="UserPreference&lt;br&gt;+ id: Long&lt;br&gt;+ user: User&lt;br&gt;+ preferredTags: String&lt;br&gt;+ createdAt: Date&lt;br&gt;+ updatedAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="560" y="410" width="220" height="150" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UserRating" value="UserRating&lt;br&gt;+ id: Long&lt;br&gt;+ userId: Long&lt;br&gt;+ novelId: Long&lt;br&gt;+ rating: Integer&lt;br&gt;+ createdAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="820" y="40" width="220" height="130" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="RecommendationLog" value="RecommendationLog&lt;br&gt;+ id: Long&lt;br&gt;+ userId: Long&lt;br&gt;+ requestId: String&lt;br&gt;+ strategy: Enum&lt;br&gt;+ recommendedNovelIds: String&lt;br&gt;+ context: String&lt;br&gt;+ createdAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="340" width="220" height="220" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Tag" value="Tag&lt;br&gt;+ id: Long&lt;br&gt;+ name: String&lt;br&gt;+ description: String&lt;br&gt;+ createdAt: Date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="40" y="340" width="220" height="120" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="NovelTag" value="NovelTag&lt;br&gt;+ id: Long&lt;br&gt;+ novelId: Long&lt;br&gt;+ tagId: Long" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="40" y="500" width="220" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="User" target="UserReview" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Novel" target="UserReview" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="User" target="UserFavorite" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge4" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Novel" target="UserFavorite" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge5" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="User" target="UserPreference" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge6" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="User" target="UserRating" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge7" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Novel" target="UserRating" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge8" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="User" target="RecommendationLog" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge9" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Novel" target="NovelTag" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge10" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Tag" target="NovelTag" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label1" value="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="140" y="180" width="20" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label2" value="*" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="520" y="110" width="20" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label3" value="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="400" y="180" width="20" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Label4" value="*" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1"> 
+       <mxGeometry x="630" y="210" width="20" height="20" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

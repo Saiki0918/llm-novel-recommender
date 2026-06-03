@@ -1,0 +1,12 @@
+<!-- rating.wxml -->
+<view class="rating-component">
+  <view class="stars-container">
+    <image wx:for="{{5}}" 
+           wx:key="{{index}}"
+           src="{{index < Math.floor(rating) ? '/images/star-fill.png' : (index < rating ? '/images/star-half.png' : '/images/star.png')}}" 
+           mode="aspectFit"
+           class="star-icon {{size}}">
+    </image>
+  </view>
+  <text class="rating-text" wx:if="{{showText}}">{{rating}}</text>
+</view>

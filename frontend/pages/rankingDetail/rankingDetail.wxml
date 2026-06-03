@@ -1,0 +1,67 @@
+<!-- rankingDetail.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="header-title">小说排行榜</text>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 榜单选择标签 -->
+  <view class="ranking-tabs">
+    <view class="ranking-tab {{currentRankingType === item.type ? 'active' : ''}}" 
+          wx:for="{{rankingTabs}}" 
+          wx:key="type"
+          bindtap="switchRanking" 
+          data-type="{{item.type}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 排行榜内容 -->
+  <view class="ranking-content">
+    <!-- 小说列表 -->
+    <view class="novel-grid">
+      <view class="novel-item" 
+            wx:for="{{novels}}" 
+            wx:key="id"
+            bindtap="goToNovelDetail" 
+            data-id="{{item.id}}">
+        <view class="novel-cover">
+          <image src="{{item.coverImage || ''}}" mode="aspectFill"></image>
+          <view class="novel-rank" wx:if="{{index < 3}}">
+            <text class="rank-text" style="color: {{index === 0 ? '#ff4444' : (index === 1 ? '#ff9500' : '#ffcc00')}};">{{index + 1}}</text>
+          </view>
+          <view class="novel-rank normal" wx:else>
+            <text class="rank-text">{{index + 1}}</text>
+          </view>
+        </view>
+        <text class="novel-title" number-of-lines="2">{{item.title}}</text>
+        <text class="novel-meta">{{item.type}} · {{item.author}}</text>
+      </view>
+    </view>
+
+    <!-- 分页控件 -->
+    <view class="pagination">
+      <view class="page-info">
+        <text class="current-page">第{{currentPage}}页</text>
+      </view>
+      <view class="page-buttons">
+        <button class="page-btn prev-btn" 
+                bindtap="prevPage" 
+                disabled="{{currentPage === 1}}" 
+                type="default">
+          上一页
+        </button>
+        <button class="page-btn next-btn" 
+                bindtap="nextPage" 
+                disabled="{{!hasMore}}" 
+                type="primary">
+          下一页
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+<!-- test-cover.wxml -->
+<view class="container">
+  <text class="title">封面图片测试</text>
+  <view class="test-section">
+    <text class="subtitle">测试图片1：</text>
+    <image src="images/covers/封面_685640.jpg" mode="aspectFill" class="cover-image"></image>
+    <text class="image-url">images/covers/封面_685640.jpg</text>
+  </view>
+  <view class="test-section">
+    <text class="subtitle">测试图片2：</text>
+    <image src="images/covers/封面_1005752.jpg" mode="aspectFill" class="cover-image"></image>
+    <text class="image-url">images/covers/封面_1005752.jpg</text>
+  </view>
+  <view class="test-section">
+    <text class="subtitle">默认图片：</text>
+    <image src="https://via.placeholder.com/120x180?text=小说封面" mode="aspectFill" class="cover-image"></image>
+    <text class="image-url">https://via.placeholder.com/120x180?text=小说封面</text>
+  </view>
+</view>

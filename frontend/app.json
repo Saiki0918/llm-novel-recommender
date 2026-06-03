@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/recommend/recommend",
+    "pages/search/search",
+    "pages/novelDetail/novelDetail",
+    "pages/rankingDetail/rankingDetail",
+    "pages/user/user",
+    "pages/login/login",
+    "pages/bookshelf/bookshelf",
+    "pages/category/category",
+    "pages/preference/preference",
+    "pages/settings/settings",
+    "pages/server-settings/server-settings",
+    "pages/test-cover/test-cover",
+    "pages/test-login/test-login",
+    "pages/admin/admin",
+    "pages/admin-novel/admin-novel",
+    "pages/admin-user/admin-user"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "小说智能推荐",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": true,
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ffc107",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "推荐",
+        "iconPath": "images/icons/推荐.png",
+        "selectedIconPath": "images/icons/推荐.png"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "text": "发现",
+        "iconPath": "images/icons/发现.png",
+        "selectedIconPath": "images/icons/发现.png"
+      },
+      {
+        "pagePath": "pages/bookshelf/bookshelf",
+        "text": "书架",
+        "iconPath": "images/icons/书架.png",
+        "selectedIconPath": "images/icons/书架.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

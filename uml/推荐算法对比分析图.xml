@@ -1,0 +1,99 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Title" value="推荐算法对比分析" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="20" width="300" height="40" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Header1" value="推荐策略" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="80" width="180" height="40" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Header2" value="核心原理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="260" y="80" width="200" height="40" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Header3" value="优点" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="480" y="80" width="200" height="40" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Header4" value="缺点" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="700" y="80" width="200" height="40" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Header5" value="适用场景" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="920" y="80" width="200" height="40" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row1_1" value="人气推荐" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="140" width="180" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row1_2" value="基于点击量和&lt;br&gt;推荐量排序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="260" y="140" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row1_3" value="实现简单&lt;br&gt;响应快&lt;br&gt;稳定性高" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="480" y="140" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row1_4" value="缺乏个性化&lt;br&gt;所有用户&lt;br&gt;结果相同" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="700" y="140" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row1_5" value="新用户冷启动&lt;br&gt;无明确偏好" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="920" y="140" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row2_1" value="标签推荐" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="210" width="180" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row2_2" value="基于用户偏好&lt;br&gt;标签匹配" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="260" y="210" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row2_3" value="实现简单&lt;br&gt;可解释性强" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="480" y="210" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row2_4" value="依赖手动设置偏好&lt;br&gt;标签粒度&lt;br&gt;难把握" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="700" y="210" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row2_5" value="用户有明确&lt;br&gt;阅读偏好&lt;br&gt;标签清晰" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="920" y="210" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row3_1" value="协同过滤推荐" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="280" width="180" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row3_2" value="基于用户相似度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="260" y="280" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row3_3" value="发现潜在兴趣&lt;br&gt;一定个性化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="480" y="280" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row3_4" value="数据稀疏性问题&lt;br&gt;行为数据少&lt;br&gt;时效果差" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="700" y="280" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row3_5" value="有一定行为&lt;br&gt;数据积累&lt;br&gt;发现潜在兴趣" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="920" y="280" width="200" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row4_1" value="混合推荐&lt;br&gt;(含大模型)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="350" width="180" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row4_2" value="多策略候选集+&lt;br&gt;大模型语义排序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="260" y="350" width="200" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row4_3" value="候选集多样&lt;br&gt;推荐精准度高&lt;br&gt;可解释性强" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="480" y="350" width="200" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row4_4" value="实现复杂&lt;br&gt;大模型API&lt;br&gt;调用成本高" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="700" y="350" width="200" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Row4_5" value="推荐质量要求高&lt;br&gt;需要个性化理由" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="920" y="350" width="200" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Conclusion" value="结论：没有一种推荐策略能在所有场景下表现最好，需要采用多种推荐策略，在不同场景下选择合适的方法，或者将它们有机融合在一起。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" parent="1" vertex="1"> 
+       <mxGeometry x="200" y="440" width="760" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Legend1" value="个性化程度: 低" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="540" width="120" height="35" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Legend2" value="个性化程度: 中" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="200" y="540" width="120" height="35" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Legend3" value="个性化程度: 中高" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="340" y="540" width="120" height="35" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Legend4" value="个性化程度: 高" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="480" y="540" width="120" height="35" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

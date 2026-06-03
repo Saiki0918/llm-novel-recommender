@@ -1,0 +1,82 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Layer1" value="前端层&lt;br&gt;&lt;br&gt;微信小程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="420" y="40" width="280" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer1Detail1" value="展示小说信息&lt;br&gt;处理用户操作&lt;br&gt;调用后端API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="50" width="200" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer2" value="接口层&lt;br&gt;&lt;br&gt;Spring Boot RESTful API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="380" y="180" width="360" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer2Detail1" value="接收前端请求&lt;br&gt;参数校验&lt;br&gt;调用业务逻辑层&lt;br&gt;返回处理结果&lt;br&gt;处理跨域、异常" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" parent="1" vertex="1"> 
+       <mxGeometry x="760" y="190" width="220" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer3" value="业务逻辑层&lt;br&gt;&lt;br&gt;核心业务实现" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="320" width="420" height="120" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer3Detail1" value="用户管理&lt;br&gt;小说管理&lt;br&gt;推荐算法&lt;br&gt;评分计算&lt;br&gt;推荐理由生成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" parent="1" vertex="1"> 
+       <mxGeometry x="790" y="340" width="180" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer4" value="数据访问层&lt;br&gt;&lt;br&gt;Spring Data JPA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="380" y="480" width="360" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer4Detail1" value="数据持久化&lt;br&gt;封装数据库操作&lt;br&gt;Repository接口&lt;br&gt;无需编写SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontSize=11;" parent="1" vertex="1"> 
+       <mxGeometry x="760" y="490" width="200" height="90" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Layer5" value="数据存储层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="620" width="420" height="120" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="MySQL" value="MySQL 8.0&lt;br&gt;&lt;br&gt;持久化数据" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="380" y="650" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Redis" value="Redis&lt;br&gt;&lt;br&gt;缓存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="580" y="650" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="MySQLDetail" value="小说、用户、评分&lt;br&gt;评论、推荐日志&lt;br&gt;长期保存" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="280" y="660" width="80" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="RedisDetail" value="推荐结果缓存&lt;br&gt;减少数据库查询&lt;br&gt;减少大模型调用&lt;br&gt;提升响应速度" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="760" y="660" width="100" height="90" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Layer1" target="Layer2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Layer2" target="Layer3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Layer3" target="Layer4" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge4" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=12;" parent="1" source="Layer4" target="Layer5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge5" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="Layer4" target="MySQL" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="460" y="580" as="sourcePoint" /> 
+       <mxPoint x="460" y="650" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge6" style="endArrow=block;html=1;endFill=1;strokeWidth=2;endSize=10;" parent="1" source="Layer4" target="Redis" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="660" y="580" as="sourcePoint" /> 
+       <mxPoint x="660" y="650" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail1" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="Layer1" target="Layer1Detail1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail2" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="Layer2" target="Layer2Detail1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail3" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="Layer3" target="Layer3Detail1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="EdgeDetail4" style="endArrow=block;html=1;endFill=1;strokeWidth=1;endSize=8;dashed=1;" parent="1" source="Layer4" target="Layer4Detail1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note1" value="前后端分离&lt;br&gt;职责清晰&lt;br&gt;便于维护&lt;br&gt;支持多端" style="text;html=1;strokeColor=none;fillColor=#fff2cc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" parent="1" vertex="1"> 
+       <mxGeometry x="80" y="320" width="160" height="120" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

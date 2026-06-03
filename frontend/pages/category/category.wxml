@@ -1,0 +1,73 @@
+<!-- category.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="title">作品分类</text>
+  </view>
+
+  <!-- 分类标签区域 -->
+  <view class="category-tags">
+    <view class="tag {{currentTag === '' ? 'active' : ''}}" bindtap="switchTag" data-tag="">全部</view>
+    <view class="tag {{currentTag === item.name ? 'active' : ''}}" 
+          wx:for="{{tags}}" 
+          wx:key="id"
+          bindtap="switchTag" 
+          data-tag="{{item.name}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 筛选选项区域 -->
+  <view class="filter-section">
+    <!-- 状态筛选 -->
+    <view class="filter-group">
+      <view class="filter-title">状态</view>
+      <view class="filter-options">
+        <view class="filter-option {{filter.status === '' ? 'active' : ''}}" bindtap="switchFilter" data-type="status" data-value="">全部</view>
+        <view class="filter-option {{filter.status === '连载中' ? 'active' : ''}}" bindtap="switchFilter" data-type="status" data-value="连载中">连载中</view>
+        <view class="filter-option {{filter.status === '已完结' ? 'active' : ''}}" bindtap="switchFilter" data-type="status" data-value="已完结">已完结</view>
+      </view>
+    </view>
+
+    <!-- 排序筛选 -->
+    <view class="filter-group">
+      <view class="filter-title">排序</view>
+      <view class="filter-options">
+        <view class="filter-option {{filter.sort === 'popular' ? 'active' : ''}}" bindtap="switchFilter" data-type="sort" data-value="popular">最热门</view>
+        <view class="filter-option {{filter.sort === 'click' ? 'active' : ''}}" bindtap="switchFilter" data-type="sort" data-value="click">最多点击</view>
+        <view class="filter-option {{filter.sort === 'recommend' ? 'active' : ''}}" bindtap="switchFilter" data-type="sort" data-value="recommend">最多推荐</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 作品列表区域 -->
+  <view class="novel-grid">
+    <view class="novel-item" 
+          wx:for="{{novels}}" 
+          wx:key="id"
+          bindtap="goToNovelDetail" 
+          data-id="{{item.id}}">
+      <view class="novel-cover">
+        <image src="{{item.coverImage}}" mode="aspectFill"></image>
+      </view>
+      <view class="novel-info">
+        <text class="novel-title">{{item.title}}</text>
+        <text class="novel-author">{{item.author}}</text>
+        <view class="novel-meta">
+          <text class="novel-type">{{item.type}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}">
+    <button bindtap="loadMore" loading="{{loading}}">加载更多</button>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{novels.length === 0 && !loading}}">
+    <view class="empty-placeholder">📚</view>
+    <text class="empty-text">暂无相关作品</text>
+  </view>
+</view>

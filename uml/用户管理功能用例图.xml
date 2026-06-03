@@ -1,0 +1,78 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Actor" value="用户" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" parent="1" vertex="1"> 
+       <mxGeometry x="60" y="350" width="30" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase1" value="用户注册与登录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="80" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase2" value="用户信息管理" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="200" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="UseCase3" value="用户偏好设置" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1"> 
+       <mxGeometry x="300" y="320" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include1" value="微信登录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="60" width="140" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include2" value="账号密码登录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="160" width="140" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include3" value="编辑昵称" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="260" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include4" value="头像上传" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="350" width="140" height="60" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Include5" value="设置偏好标签" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="440" width="140" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" parent="1" source="Actor" target="UseCase1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge2" parent="1" source="Actor" target="UseCase2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge3" parent="1" source="Actor" target="UseCase3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge1" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase1" target="Include1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge2" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase1" target="Include2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge3" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase2" target="Include3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge4" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase2" target="Include4" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeEdge5" style="dashed=1;endArrow=blockThin;endFill=1;html=1;" parent="1" source="UseCase3" target="Include5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel1" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="410" y="90" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel2" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="410" y="190" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel3" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="410" y="275" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel4" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="410" y="365" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="IncludeLabel5" value="&lt;&lt;include&gt;&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1"> 
+       <mxGeometry x="410" y="455" width="80" height="20" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note1" value="获取微信OpenID/UnionID&lt;br&gt;一键登录，无需密码" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="50" width="180" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note2" value="用户名密码验证&lt;br&gt;BCrypt加密存储" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="720" y="150" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>

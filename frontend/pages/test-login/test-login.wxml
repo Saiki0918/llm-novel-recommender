@@ -1,0 +1,41 @@
+<!-- test-login.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">测试登录页面</text>
+    <text class="subtitle">开发环境专用</text>
+  </view>
+
+  <view class="login-options">
+    <!-- 微信登录 -->
+    <view class="option-item">
+      <text class="option-title">微信一键登录</text>
+      <button class="wechat-btn" open-type="getUserInfo" bindgetuserinfo="handleWechatLogin">
+        <text class="btn-icon">💬</text>
+        <text class="btn-text">微信一键登录</text>
+      </button>
+    </view>
+
+    <!-- 测试用户快速登录 -->
+    <view class="option-item">
+      <text class="option-title">测试用户快速登录</text>
+      <view class="test-users">
+        <button class="test-btn" bindtap="testLogin" data-wechat-id="test_wechat_001">
+          测试用户1 (微信)
+        </button>
+        <button class="test-btn" bindtap="testLogin" data-wechat-id="test_wechat_002">
+          测试用户2 (微信)
+        </button>
+        <button class="test-btn" bindtap="clearLogin">
+          清除登录状态
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="debug-info">
+    <text class="debug-title">调试信息</text>
+    <text class="debug-item">当前登录状态: {{isLogin ? '已登录' : '未登录'}}</text>
+    <text class="debug-item">用户信息: {{userInfo.username || '无'}}</text>
+    <text class="debug-item">Token: {{token ? '有' : '无'}}</text>
+  </view>
+</view>

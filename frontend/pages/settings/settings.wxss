@@ -1,0 +1,273 @@
+/* settings.wxss */
+.container {
+  padding: 20px;
+  background: linear-gradient(180deg, #f8f9ff 0%, #f5f5f5 100%);
+  min-height: 100vh;
+}
+
+.setting-item {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.setting-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+/* 头像设置 */
+.avatar-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-avatar:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-upload-btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-radius: 20px;
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-upload-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  transition: left 0.6s ease;
+}
+
+.avatar-upload-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+}
+
+.avatar-upload-btn:active::before {
+  left: 100%;
+}
+
+.upload-text {
+  display: block;
+}
+
+/* 用户名设置 */
+.input-container {
+  margin-top: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.username-input {
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 16px;
+  color: #212121;
+  background: #fafafa;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 56px;
+  display: block;
+  text-align: left;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.username-input:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
+}
+
+/* 服务器设置项 */
+.server-setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.server-setting-item:active {
+  background: #f5f5f5;
+  transform: scale(0.98);
+}
+
+.server-setting-item .setting-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.setting-icon {
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.setting-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.setting-arrow {
+  display: flex;
+  align-items: center;
+}
+
+.arrow-icon {
+  font-size: 24px;
+  color: #9e9e9e;
+  font-weight: 300;
+}
+
+/* 保存按钮 */
+.save-btn {
+  margin-top: 32px;
+  padding: 16px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.save-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  transition: left 0.6s ease;
+}
+
+.save-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 12px rgba(79, 70, 229, 0.3);
+}
+
+.save-btn:active::before {
+  left: 100%;
+}
+
+.save-btn-disabled {
+  background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+  color: #9e9e9e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 提示信息 */
+.tip-container {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fff8e1;
+  border-radius: 16px;
+  border-left: 5px solid #ff9800;
+  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+}
+
+.tip-text {
+  font-size: 14px;
+  color: #e65100;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .setting-item {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .user-avatar {
+    width: 88px;
+    height: 88px;
+  }
+  
+  .username-input {
+    padding: 14px 16px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+  
+  .save-btn {
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 32px;
+  }
+  
+  .setting-item {
+    padding: 28px;
+    border-radius: 24px;
+  }
+  
+  .user-avatar {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .username-input {
+    padding: 18px 24px;
+    font-size: 17px;
+    border-radius: 18px;
+  }
+  
+  .save-btn {
+    padding: 18px;
+    font-size: 17px;
+    border-radius: 18px;
+  }
+}

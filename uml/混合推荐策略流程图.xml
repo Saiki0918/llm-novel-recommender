@@ -1,0 +1,138 @@
+<mxGraphModel dx="1441" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0"> 
+   <root> 
+     <mxCell id="0" /> 
+     <mxCell id="1" parent="0" /> 
+     <mxCell id="Start" value="开始推荐" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="40" width="100" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step1" value="候选集生成&lt;br&gt;&lt;br&gt;协同过滤推荐结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="80" y="120" width="180" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step2" value="用户偏好标签匹配" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="280" y="120" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step3" value="用户喜欢作者的小说" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="460" y="120" width="160" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step4" value="高人气小说" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="640" y="120" width="140" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step5" value="合并候选小说&lt;br&gt;过滤用户已阅读" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="220" width="200" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step6" value="候选集排序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="320" width="200" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note1" value="popularityScore = min(1.0,&lt;br&gt;(totalClick + totalRecommend * 2) / 100000.0)&lt;br&gt;&lt;br&gt;最终分数 = randomScore * 0.8 + popularityScore * 0.2" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="300" width="220" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step7" value="保留Top50本小说" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="420" width="200" height="70" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step8" value="构建用户偏好画像" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="520" width="200" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note2" value="1. 获取用户高评分小说(≥4分)&lt;br&gt;2. 获取用户收藏的小说&lt;br&gt;3. 整合标题、作者、标签、简介" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="80" y="530" width="220" height="90" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step9" value="遍历候选小说&lt;br&gt;调用通义千问大模型API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="630" width="200" height="90" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Note3" value="模型: qwen-turbo-1101&lt;br&gt;temperature: 0.7&lt;br&gt;top_p: 0.8&lt;br&gt;max_tokens: 500&lt;br&gt;调用间隔: 1000ms" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1"> 
+       <mxGeometry x="540" y="640" width="200" height="100" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step10" value="获取语义相似度&lt;br&gt;获取推荐理由&lt;br&gt;等待1000ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="750" width="200" height="90" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step11" value="按语义相似度排序&lt;br&gt;生成推荐结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1"> 
+       <mxGeometry x="320" y="870" width="200" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step12" value="缓存到Redis&lt;br&gt;Key: semantic:recommendation:{userId}&lt;br&gt;有效期: 30分钟" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1"> 
+       <mxGeometry x="100" y="980" width="240" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Step13" value="后台预加载&lt;br&gt;提升访问速度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1"> 
+       <mxGeometry x="500" y="980" width="200" height="80" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="End" value="返回推荐结果" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1"> 
+       <mxGeometry x="350" y="1090" width="140" height="50" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge1" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Start" target="Step1" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="400" y="90" as="sourcePoint" /> 
+       <mxPoint x="170" y="120" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge2" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Start" target="Step2" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="400" y="90" as="sourcePoint" /> 
+       <mxPoint x="360" y="120" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge3" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Start" target="Step3" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="400" y="90" as="sourcePoint" /> 
+       <mxPoint x="540" y="120" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge4" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Start" target="Step4" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="400" y="90" as="sourcePoint" /> 
+       <mxPoint x="710" y="120" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge5" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step1" target="Step5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="170" y="190" as="sourcePoint" /> 
+       <mxPoint x="420" y="220" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge6" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step2" target="Step5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="360" y="190" as="sourcePoint" /> 
+       <mxPoint x="420" y="220" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge7" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step3" target="Step5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="540" y="190" as="sourcePoint" /> 
+       <mxPoint x="420" y="220" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge8" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step4" target="Step5" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="710" y="190" as="sourcePoint" /> 
+       <mxPoint x="420" y="220" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge9" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step5" target="Step6" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge10" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step6" target="Step7" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge11" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step7" target="Step8" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge12" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step8" target="Step9" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge13" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step9" target="Step10" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge14" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step10" target="Step11" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+     </mxCell> 
+     <mxCell id="Edge15" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step11" target="Step12" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="420" y="950" as="sourcePoint" /> 
+       <mxPoint x="220" y="980" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge16" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step11" target="Step13" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="420" y="950" as="sourcePoint" /> 
+       <mxPoint x="600" y="980" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge17" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step12" target="End" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="220" y="1060" as="sourcePoint" /> 
+       <mxPoint x="420" y="1090" as="targetPoint" /> 
+     </mxCell> 
+     <mxCell id="Edge18" style="endArrow=block;html=1;endFill=1;strokeWidth=2;" parent="1" source="Step13" target="End" edge="1"> 
+       <mxGeometry relative="1" as="geometry" /> 
+       <mxPoint x="600" y="1060" as="sourcePoint" /> 
+       <mxPoint x="420" y="1090" as="targetPoint" /> 
+     </mxCell> 
+   </root> 
+ </mxGraphModel>
